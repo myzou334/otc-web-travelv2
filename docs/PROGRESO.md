@@ -17,7 +17,7 @@ Una entrada por etapa terminada (5 líneas máximo).
 
 ## Etapa 2 — Inicio
 
-- `/`: encabezado con logo en texto (en todas las páginas), header con foto de Copacabana (Raphael Souza, Unsplash) y bloque Selva con título.
+- `/`: encabezado con logo en texto (en todas las páginas), header con foto de Copacabana (Raphael Souza, Unsplash) y "¿Viajamos juntos?" sin recuadro (sobre la foto con degradé en compu, debajo en celular).
 - "Próximas salidas": grilla 1/2/3 columnas con 6 viajes de ejemplo de `src/data/viajes.ts` (precios en null, aviso visible de ejemplo).
 - Sin buscador ni filtros. Los links "Ver este viaje" van a `/viajes/[slug]` (dan 404 hasta la Etapa 3).
 
