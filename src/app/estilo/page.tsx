@@ -45,6 +45,7 @@ const pesos = [
 ];
 
 const tamaños = [
+  { clase: "text-5xl", px: "60 px", uso: "Título de portada (compu)" },
   { clase: "text-4xl", px: "48 px", uso: "Título 1 (compu)" },
   { clase: "text-3xl", px: "36 px", uso: "Título 1 (celular)" },
   { clase: "text-2xl", px: "30 px", uso: "Título 2" },

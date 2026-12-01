@@ -24,11 +24,12 @@ export default function Inicio() {
         </div>
 
         {/* Bloque Selva sólido: el texto nunca depende de la foto para leerse. */}
-        <div className="relative mx-4 -mt-10 flex flex-col gap-2 rounded-3xl border-2 border-crema bg-selva p-6 text-crema md:absolute md:bottom-8 md:left-8 md:mx-0 md:mt-0 md:max-w-sm md:p-8">
-          <Titulo nivel={1} id="titulo-inicio">
+        {/* En compu va arriba, sobre el cielo: no tapa el guardavidas ni el ciclista. */}
+        <div className="relative mx-2 -mt-10 flex flex-col gap-2 rounded-3xl border-2 border-crema bg-selva px-4 py-6 text-crema sm:mx-4 md:absolute md:left-8 md:top-8 md:mx-0 md:mt-0 md:px-8 md:py-7">
+          <Titulo nivel={1} tamaño="portada" id="titulo-inicio" className="min-[360px]:whitespace-nowrap">
             ¿Viajamos juntos?
           </Titulo>
-          <p className="text-lg">Elegí un viaje y escapate con nosotros.</p>
+          <p className="text-xl lg:text-2xl">Elegí un viaje y escapate con nosotros.</p>
         </div>
       </section>
 
