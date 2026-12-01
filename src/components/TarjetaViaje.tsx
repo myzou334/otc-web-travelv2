@@ -76,7 +76,7 @@ export function TarjetaViaje({ viaje, href = `/viajes/${viaje.slug}` }: Props) {
 
       <div className="flex flex-1 flex-col gap-5 p-6">
         <div className="flex flex-col">
-          <span className="font-semibold leading-tight">{etiquetaLinea[viaje.linea]}</span>
+          <span className="leading-tight">{etiquetaLinea[viaje.linea]}</span>
           <Titulo nivel={3} tamaño={2}>
             {viaje.destino}
           </Titulo>
