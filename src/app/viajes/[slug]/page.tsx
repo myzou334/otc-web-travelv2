@@ -7,8 +7,16 @@ import { DatosViaje, etiquetaLinea } from "@/components/DatosViaje";
 import { FotoViaje } from "@/components/FotoViaje";
 import { Titulo } from "@/components/Titulo";
 import { buscarViaje, viajes } from "@/data/viajes";
+import { linkWhatsApp, WHATSAPP_NUMERO } from "@/lib/contacto";
 import { duracion, fechaLarga, precio } from "@/lib/formato";
 import type { Viaje } from "@/types/viaje";
+
+/*
+ * La página entera depende del viaje: preferimos mostrarla completa de una vez
+ * (sigue siendo HTML generado de antemano) antes que un esqueleto que después se llena.
+ * Revisar en la Etapa 7 (velocidad).
+ */
+export const instant = false;
 
 /** Una página por viaje, generada de antemano. */
 export function generateStaticParams() {
@@ -77,22 +85,37 @@ function Precio({ viaje, grande = false }: { viaje: Viaje; grande?: boolean }) {
 
 /*
  * "Quiero este viaje": la ÚNICA acción de la pantalla.
- * Etapa 4: abre WhatsApp con el mensaje precargado (viaje + fecha).
- * Hoy todavía no hace nada.
+ * Abre WhatsApp con el mensaje precargado (viaje + fecha). Segundo toque desde la tarjeta.
  */
-function BotonQuiero() {
-  return <Boton anchoCompleto>Quiero este viaje</Boton>;
+function BotonQuiero({ viaje }: { viaje: Viaje }) {
+  return (
+    <Boton
+      href={linkWhatsApp(viaje)}
+      target="_blank"
+      rel="noopener noreferrer"
+      anchoCompleto
+    >
+      Quiero este viaje
+      <span className="sr-only"> (se abre WhatsApp)</span>
+    </Boton>
+  );
 }
 
-/** Alternativa secundaria, chica, debajo del botón. Se conecta en la Etapa 4. */
-function LinkQueMeLlamen() {
+/** Mientras no esté el número del cliente, se avisa de forma visible. */
+function AvisoWhatsAppPendiente() {
+  if (WHATSAPP_NUMERO) return null;
+  return <p className="text-center font-semibold">[WhatsApp pendiente]</p>;
+}
+
+/** Alternativa secundaria, chica, debajo del botón: lleva al formulario. */
+function LinkQueMeLlamen({ slug }: { slug: string }) {
   return (
-    <button
-      type="button"
-      className="min-h-11 self-center font-semibold underline decoration-2 underline-offset-4"
+    <Link
+      href={`/viajes/${slug}/que-me-llamen`}
+      className="inline-flex min-h-11 items-center self-center font-semibold underline decoration-2 underline-offset-4"
     >
       Prefiero que me llamen
-    </button>
+    </Link>
   );
 }
 
@@ -193,16 +216,18 @@ export default async function DetalleViaje({ params }: PageProps<"/viajes/[slug]
             </Bloque>
 
             {/* Celular: la alternativa "que me llamen" va al final del contenido */}
-            <div className="flex justify-center lg:hidden">
-              <LinkQueMeLlamen />
+            <div className="flex flex-col items-center gap-2 lg:hidden">
+              <AvisoWhatsAppPendiente />
+              <LinkQueMeLlamen slug={viaje.slug} />
             </div>
           </article>
 
           {/* Compu: precio y botón a la vista mientras se lee */}
           <aside className="hidden lg:sticky lg:top-6 lg:flex lg:flex-col lg:gap-5 lg:rounded-3xl lg:border-2 lg:border-selva lg:p-6">
             <Precio viaje={viaje} grande />
-            <BotonQuiero />
-            <LinkQueMeLlamen />
+            <BotonQuiero viaje={viaje} />
+            <AvisoWhatsAppPendiente />
+            <LinkQueMeLlamen slug={viaje.slug} />
           </aside>
         </div>
       </main>
@@ -216,7 +241,7 @@ export default async function DetalleViaje({ params }: PageProps<"/viajes/[slug]
               {precio(viaje.precio.monto, viaje.precio.moneda)}
             </span>
           </p>
-          <BotonQuiero />
+          <BotonQuiero viaje={viaje} />
         </div>
       </div>
     </>

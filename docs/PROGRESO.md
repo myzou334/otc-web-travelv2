@@ -26,3 +26,10 @@ Una entrada por etapa terminada (5 líneas máximo).
 - `/viajes/[slug]`: una página por viaje (generadas de antemano), foto, línea, destino, las 3 cajitas, "El viaje", "Qué incluye", "Qué no incluye", "Día por día" (placeholders visibles si faltan).
 - Compu: precio + "Quiero este viaje" + "Prefiero que me llamen" en columna fija a la derecha. Celular/tablet: barra fija abajo (precio + botón a todo el ancho).
 - Piezas compartidas con la tarjeta: `DatosViaje`, `FotoViaje`. Página 404 en castellano. Los botones de cierre todavía no hacen nada (Etapa 4).
+
+## Etapa 4 — Cierre
+
+- "Quiero este viaje" abre WhatsApp con mensaje precargado ("Hola, quiero anotarme: Bariloche, salida domingo 14 de marzo de 2027…"). 2 toques desde la tarjeta.
+- Número de WhatsApp en un solo lugar: `src/lib/contacto.ts` (hoy `null` → abre WhatsApp sin contacto y muestra "[WhatsApp pendiente]").
+- "Prefiero que me llamen" → `/viajes/[slug]/que-me-llamen`: nombre + teléfono, validación en el servidor, confirmación. Todavía NO se guarda (opción A: se conecta a Supabase en la Etapa 6).
+- Detalle y formulario con `instant = false` (página completa de una vez, sin esqueleto). Revisar en la Etapa 7.
