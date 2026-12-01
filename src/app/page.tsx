@@ -35,7 +35,7 @@ export default function Inicio() {
           <Titulo nivel={1} tamaño="portada" id="titulo-inicio" className="min-[360px]:whitespace-nowrap">
             ¿Viajamos juntos?
           </Titulo>
-          <p className="text-lg lg:text-xl">Elegí un viaje y escapate con nosotros.</p>
+          <p className="text-base lg:text-lg">Elegí un viaje y escapate con nosotros.</p>
         </div>
       </section>
 
