@@ -26,11 +26,9 @@ export default function Inicio() {
         {/* Bloque Selva sólido: el texto nunca depende de la foto para leerse. */}
         <div className="relative mx-4 -mt-10 flex flex-col gap-2 rounded-3xl border-2 border-crema bg-selva p-6 text-crema md:absolute md:bottom-8 md:left-8 md:mx-0 md:mt-0 md:max-w-sm md:p-8">
           <Titulo nivel={1} id="titulo-inicio">
-            Viajes, escapadas y experiencias
+            ¿Viajamos juntos?
           </Titulo>
-          <p className="text-lg">
-            Salidas grupales y atención personalizada por WhatsApp.
-          </p>
+          <p className="text-lg">Elegí un viaje y escapate con nosotros.</p>
         </div>
       </section>
 
