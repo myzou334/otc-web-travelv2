@@ -12,5 +12,5 @@ Una entrada por etapa terminada (5 líneas máximo).
 
 - Tokens en `src/app/globals.css`: paleta y escala de Tailwind borradas; solo crema/selva/sol y tamaños de 18 px para arriba.
 - Plus Jakarta Sans (400/600/800) vía `next/font`. Contrastes medidos: Selva/Crema 13,1:1 · Selva/Sol 7,6:1.
-- Componentes en `src/components/`: `Boton` (primario/secundario, 56 px), `Titulo` (h1–h3), `Tarjeta` + `FotoPendiente`.
-- Página `/estilo` (noindex). Inicio de la plantilla reemplazado por un placeholder; CSS compilado sin colores extra.
+- Componentes: `Boton` (56 px), `Titulo` (h1–h3), `Tarjeta`, `FotoPendiente` y `TarjetaViaje` (propuesta B elegida: ficha de datos, toda tocable, aviso de cupo sobre la foto, línea en Regular).
+- `/estilo` (noindex) muestra todo. Pendiente del cliente: umbral "quedan pocos" (hoy 5), qué hacer con viajes completos, moneda de internacionales.
