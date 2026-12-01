@@ -21,11 +21,17 @@ export default function Inicio() {
             sizes="(min-width: 1152px) 1088px, 100vw"
             className="object-cover object-center"
           />
+          {/* Compu: degradé Selva desde arriba (detrás del texto) para que el
+              texto crema se lea sobre cualquier foto. Deja limpia la mitad de abajo. */}
+          <div
+            aria-hidden
+            className="absolute inset-0 hidden bg-linear-to-b from-selva/90 via-selva/60 via-40% to-transparent to-70% md:block"
+          />
         </div>
 
-        {/* Bloque Selva sólido: el texto nunca depende de la foto para leerse. */}
-        {/* En compu va arriba, sobre el cielo: no tapa el guardavidas ni el ciclista. */}
-        <div className="relative mx-2 -mt-10 flex flex-col gap-2 rounded-3xl border-2 border-crema bg-selva px-4 py-6 text-crema sm:mx-4 md:absolute md:left-8 md:top-8 md:mx-0 md:mt-0 md:px-8 md:py-7">
+        {/* Celular: texto debajo de la foto, Selva sobre Crema.
+            Compu: texto sobre la foto, arriba a la izquierda, en Crema. */}
+        <div className="flex flex-col gap-1 pt-5 md:absolute md:left-10 md:top-10 md:gap-2 md:pt-0 md:text-crema lg:left-12 lg:top-12">
           <Titulo nivel={1} tamaño="portada" id="titulo-inicio" className="min-[360px]:whitespace-nowrap">
             ¿Viajamos juntos?
           </Titulo>
