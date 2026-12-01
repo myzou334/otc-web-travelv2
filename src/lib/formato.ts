@@ -6,6 +6,20 @@ export function fechaCorta(iso: string): string {
   return `${dia}/${mes}`;
 }
 
+/** "2027-03-14" → "Domingo 14 de marzo de 2027". */
+export function fechaLarga(iso: string): string {
+  const texto = new Intl.DateTimeFormat("es-AR", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  })
+    .format(new Date(`${iso}T12:00:00Z`))
+    .replace(",", "");
+  return texto.charAt(0).toUpperCase() + texto.slice(1);
+}
+
 /** 1250000, "ARS" → "$ 1.250.000" · 1500, "USD" → "US$ 1.500" */
 export function precio(monto: number | null, moneda: Moneda): string {
   if (monto === null) return "[Precio pendiente]";

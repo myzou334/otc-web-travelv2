@@ -1,0 +1,224 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
+import { Boton } from "@/components/Boton";
+import { DatosViaje, etiquetaLinea } from "@/components/DatosViaje";
+import { FotoViaje } from "@/components/FotoViaje";
+import { Titulo } from "@/components/Titulo";
+import { buscarViaje, viajes } from "@/data/viajes";
+import { duracion, fechaLarga, precio } from "@/lib/formato";
+import type { Viaje } from "@/types/viaje";
+
+/** Una página por viaje, generada de antemano. */
+export function generateStaticParams() {
+  return viajes.map((v) => ({ slug: v.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/viajes/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const viaje = buscarViaje(slug);
+  if (!viaje) return {};
+  const dur = duracion(viaje.noches);
+  return {
+    title: `${viaje.destino} · OTC Travel Club`,
+    description: `${viaje.destino}, ${dur.valor} ${dur.etiqueta}, salida ${fechaLarga(viaje.salida)}. Precio por persona. Escribinos por WhatsApp.`,
+  };
+}
+
+/* ---------- Piezas de la página ---------- */
+
+/** Placeholder visible para datos que todavía no pasó el cliente. */
+function Pendiente({ children }: { children: ReactNode }) {
+  return (
+    <p className="rounded-2xl border-2 border-dashed border-selva px-5 py-3 font-semibold">
+      [{children}]
+    </p>
+  );
+}
+
+function Bloque({ titulo, children }: { titulo: string; children: ReactNode }) {
+  return (
+    <section className="flex flex-col gap-4 border-t-2 border-selva pt-8">
+      <Titulo nivel={2} tamaño={3}>
+        {titulo}
+      </Titulo>
+      {children}
+    </section>
+  );
+}
+
+function Lista({ items }: { items: string[] }) {
+  return (
+    <ul className="flex flex-col gap-2">
+      {items.map((item) => (
+        <li key={item} className="flex gap-3">
+          <span aria-hidden className="mt-2.5 size-2 shrink-0 rounded-full bg-selva" />
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Precio por persona. La moneda se aclara siempre. */
+function Precio({ viaje, grande = false }: { viaje: Viaje; grande?: boolean }) {
+  return (
+    <p className="flex flex-col">
+      <span className="leading-tight">Precio por persona</span>
+      <span className={`font-extrabold leading-tight ${grande ? "text-3xl" : "text-xl"}`}>
+        {precio(viaje.precio.monto, viaje.precio.moneda)}
+      </span>
+    </p>
+  );
+}
+
+/*
+ * "Quiero este viaje": la ÚNICA acción de la pantalla.
+ * Etapa 4: abre WhatsApp con el mensaje precargado (viaje + fecha).
+ * Hoy todavía no hace nada.
+ */
+function BotonQuiero() {
+  return <Boton anchoCompleto>Quiero este viaje</Boton>;
+}
+
+/** Alternativa secundaria, chica, debajo del botón. Se conecta en la Etapa 4. */
+function LinkQueMeLlamen() {
+  return (
+    <button
+      type="button"
+      className="min-h-11 self-center font-semibold underline decoration-2 underline-offset-4"
+    >
+      Prefiero que me llamen
+    </button>
+  );
+}
+
+/* ---------- Página ---------- */
+
+export default async function DetalleViaje({ params }: PageProps<"/viajes/[slug]">) {
+  const { slug } = await params;
+  const viaje = buscarViaje(slug);
+  if (!viaje) notFound();
+
+  const esDeUnDia = viaje.noches === 0;
+
+  return (
+    <>
+      {/* pb grande en celular: deja lugar para la barra fija */}
+      <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pb-40 md:px-8 lg:pb-16">
+        <Link
+          href="/"
+          className="inline-flex min-h-11 items-center self-start font-semibold underline decoration-2 underline-offset-4"
+        >
+          ← Todos los viajes
+        </Link>
+
+        <div className="grid gap-10 lg:grid-cols-[1fr_22rem] lg:items-start">
+          {/* Columna principal */}
+          <article className="flex flex-col gap-8">
+            <FotoViaje
+              viaje={viaje}
+              preload
+              sizes="(min-width: 1024px) 700px, 100vw"
+              className="overflow-hidden rounded-3xl border-2 border-selva"
+            />
+
+            <header className="flex flex-col gap-5">
+              <div className="flex flex-col">
+                <span className="leading-tight">{etiquetaLinea[viaje.linea]}</span>
+                <Titulo nivel={1}>{viaje.destino}</Titulo>
+              </div>
+              <DatosViaje viaje={viaje} grande />
+            </header>
+
+            <Bloque titulo="El viaje">
+              <dl className="grid gap-4 sm:grid-cols-2">
+                <div className="flex flex-col">
+                  <dt className="font-semibold">Sale desde</dt>
+                  <dd>{viaje.salidaDesde ?? "[Lugar de salida pendiente]"}</dd>
+                </div>
+                <div className="flex flex-col">
+                  <dt className="font-semibold">Salida</dt>
+                  <dd>{fechaLarga(viaje.salida)}</dd>
+                </div>
+                <div className="flex flex-col">
+                  <dt className="font-semibold">Regreso</dt>
+                  <dd>
+                    {esDeUnDia
+                      ? "El mismo día"
+                      : viaje.regreso
+                        ? fechaLarga(viaje.regreso)
+                        : "[Fecha de regreso pendiente]"}
+                  </dd>
+                </div>
+                <div className="flex flex-col">
+                  <dt className="font-semibold">Lugares disponibles</dt>
+                  <dd>{viaje.lugares === 0 ? "Completo" : viaje.lugares}</dd>
+                </div>
+              </dl>
+            </Bloque>
+
+            <Bloque titulo="Qué incluye">
+              {viaje.incluye?.length ? (
+                <Lista items={viaje.incluye} />
+              ) : (
+                <Pendiente>Qué incluye: pendiente del cliente</Pendiente>
+              )}
+            </Bloque>
+
+            <Bloque titulo="Qué no incluye">
+              {viaje.noIncluye?.length ? (
+                <Lista items={viaje.noIncluye} />
+              ) : (
+                <Pendiente>Qué no incluye: pendiente del cliente</Pendiente>
+              )}
+            </Bloque>
+
+            <Bloque titulo={esDeUnDia ? "Cómo es el día" : "Día por día"}>
+              {viaje.itinerario?.length ? (
+                <ol className="flex flex-col gap-4">
+                  {viaje.itinerario.map((paso) => (
+                    <li key={paso.dia} className="flex flex-col">
+                      <span className="font-semibold">{paso.dia}</span>
+                      <span>{paso.texto}</span>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <Pendiente>Itinerario: pendiente del cliente</Pendiente>
+              )}
+            </Bloque>
+
+            {/* Celular: la alternativa "que me llamen" va al final del contenido */}
+            <div className="flex justify-center lg:hidden">
+              <LinkQueMeLlamen />
+            </div>
+          </article>
+
+          {/* Compu: precio y botón a la vista mientras se lee */}
+          <aside className="hidden lg:sticky lg:top-6 lg:flex lg:flex-col lg:gap-5 lg:rounded-3xl lg:border-2 lg:border-selva lg:p-6">
+            <Precio viaje={viaje} grande />
+            <BotonQuiero />
+            <LinkQueMeLlamen />
+          </aside>
+        </div>
+      </main>
+
+      {/* Celular y tablet: barra fija abajo con el precio y el botón */}
+      <div className="fixed inset-x-0 bottom-0 z-10 border-t-2 border-selva bg-crema px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
+        <div className="mx-auto flex max-w-xl flex-col gap-2">
+          <p className="flex flex-wrap items-baseline justify-between gap-x-3">
+            <span>Precio por persona</span>
+            <span className="text-xl font-extrabold">
+              {precio(viaje.precio.monto, viaje.precio.moneda)}
+            </span>
+          </p>
+          <BotonQuiero />
+        </div>
+      </div>
+    </>
+  );
+}

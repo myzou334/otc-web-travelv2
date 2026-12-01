@@ -8,6 +8,10 @@ import type { Viaje } from "@/types/viaje";
  */
 export const VIAJES_SON_EJEMPLO = true;
 
+export function buscarViaje(slug: string): Viaje | undefined {
+  return viajes.find((v) => v.slug === slug);
+}
+
 export const viajes: Viaje[] = [
   {
     slug: "bariloche",

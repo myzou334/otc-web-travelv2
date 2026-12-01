@@ -20,3 +20,9 @@ Una entrada por etapa terminada (5 líneas máximo).
 - `/`: encabezado con logo en texto (en todas las páginas), header con foto de Copacabana (Raphael Souza, Unsplash) y bloque Selva con título.
 - "Próximas salidas": grilla 1/2/3 columnas con 6 viajes de ejemplo de `src/data/viajes.ts` (precios en null, aviso visible de ejemplo).
 - Sin buscador ni filtros. Los links "Ver este viaje" van a `/viajes/[slug]` (dan 404 hasta la Etapa 3).
+
+## Etapa 3 — Detalle del viaje
+
+- `/viajes/[slug]`: una página por viaje (generadas de antemano), foto, línea, destino, las 3 cajitas, "El viaje", "Qué incluye", "Qué no incluye", "Día por día" (placeholders visibles si faltan).
+- Compu: precio + "Quiero este viaje" + "Prefiero que me llamen" en columna fija a la derecha. Celular/tablet: barra fija abajo (precio + botón a todo el ancho).
+- Piezas compartidas con la tarjeta: `DatosViaje`, `FotoViaje`. Página 404 en castellano. Los botones de cierre todavía no hacen nada (Etapa 4).

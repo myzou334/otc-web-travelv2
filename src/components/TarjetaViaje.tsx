@@ -1,25 +1,9 @@
-import Image from "next/image";
 import { Boton } from "@/components/Boton";
-import { FotoPendiente } from "@/components/Tarjeta";
+import { DatosViaje, etiquetaLinea } from "@/components/DatosViaje";
+import { FotoViaje } from "@/components/FotoViaje";
 import { Titulo } from "@/components/Titulo";
 import { duracion, fechaCorta, precio } from "@/lib/formato";
-import type { Linea, Viaje } from "@/types/viaje";
-
-/** Con esta cantidad de lugares o menos, se marca "Quedan pocos". A confirmar con el cliente. */
-export const LUGARES_POCOS = 5;
-
-/** Etiqueta en singular para la tarjeta. */
-const etiquetaLinea: Record<Linea, string> = {
-  "Experiencias en CABA": "Experiencia en CABA",
-  "Días de campo y escapadas": "Escapada",
-  "Viajes nacionales": "Viaje nacional",
-  "Viajes internacionales": "Viaje internacional",
-  "Transporte y asistencia": "Transporte y asistencia",
-};
-
-/** Etiqueta compacta sobre la foto: una sola, en la esquina, y solo si hay aviso de cupo. */
-const chip =
-  "absolute left-3 top-3 rounded-full border-2 border-selva px-3 py-0.5 font-semibold leading-snug whitespace-nowrap";
+import type { Viaje } from "@/types/viaje";
 
 type Props = {
   viaje: Viaje;
@@ -33,46 +17,14 @@ type Props = {
  */
 export function TarjetaViaje({ viaje, href = `/viajes/${viaje.slug}` }: Props) {
   const dur = duracion(viaje.noches);
-  const salida = fechaCorta(viaje.salida);
-  const completo = viaje.lugares === 0;
-  const pocos = !completo && viaje.lugares <= LUGARES_POCOS;
-
-  const datos = [
-    { valor: dur.valor, etiqueta: dur.etiqueta, resaltar: false },
-    { valor: salida, etiqueta: "salida", resaltar: false },
-    {
-      valor: String(viaje.lugares),
-      etiqueta: viaje.lugares === 1 ? "lugar" : "lugares",
-      resaltar: pocos,
-    },
-  ];
-
-  const resumen = `${viaje.destino}, ${dur.valor} ${dur.etiqueta}, salida ${salida}`;
+  const resumen = `${viaje.destino}, ${dur.valor} ${dur.etiqueta}, salida ${fechaCorta(viaje.salida)}`;
 
   return (
     <article className="relative flex w-full flex-col overflow-hidden rounded-3xl border-2 border-selva bg-crema has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-selva">
-      {/* Foto + etiquetas */}
-      <div className="relative">
-        {viaje.foto ? (
-          <div className="relative aspect-[4/3]">
-            <Image
-              src={viaje.foto.src}
-              alt={viaje.foto.alt}
-              fill
-              sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-        ) : (
-          <FotoPendiente />
-        )}
-        {pocos && (
-          <span className={`${chip} bg-sol`}>
-            {viaje.lugares === 1 ? "Queda 1 lugar" : `Quedan ${viaje.lugares} lugares`}
-          </span>
-        )}
-        {completo && <span className={`${chip} bg-crema`}>Completo</span>}
-      </div>
+      <FotoViaje
+        viaje={viaje}
+        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+      />
 
       <div className="flex flex-1 flex-col gap-5 p-6">
         <div className="flex flex-col">
@@ -82,17 +34,7 @@ export function TarjetaViaje({ viaje, href = `/viajes/${viaje.slug}` }: Props) {
           </Titulo>
         </div>
 
-        <dl className="grid grid-cols-3 gap-2">
-          {datos.map((d) => (
-            <div
-              key={d.etiqueta}
-              className={`flex flex-col-reverse items-center rounded-2xl border-2 border-selva px-1 py-3 text-center ${d.resaltar ? "bg-sol" : ""}`}
-            >
-              <dt>{d.etiqueta}</dt>
-              <dd className="text-xl font-extrabold">{d.valor}</dd>
-            </div>
-          ))}
-        </dl>
+        <DatosViaje viaje={viaje} />
 
         <div className="mt-auto flex flex-col gap-4 rounded-2xl bg-selva p-4 text-crema">
           <p className="flex flex-col">

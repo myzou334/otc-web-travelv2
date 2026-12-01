@@ -23,4 +23,16 @@ export type Viaje = {
   precio: { monto: number | null; moneda: Moneda };
   /** Foto real. Sin foto se muestra el placeholder "[Foto pendiente]". */
   foto?: { src: string; alt: string };
+
+  /* --- Detalle del viaje (Etapa 3). Si faltan, se muestran como placeholder. --- */
+  /** Desde dónde se sale. Ej.: "Terminal de Retiro, CABA". */
+  salidaDesde?: string;
+  /** Fecha de regreso en ISO. */
+  regreso?: string;
+  /** Qué incluye: una línea por ítem. */
+  incluye?: string[];
+  /** Qué no incluye. */
+  noIncluye?: string[];
+  /** Itinerario día por día. */
+  itinerario?: { dia: string; texto: string }[];
 };
