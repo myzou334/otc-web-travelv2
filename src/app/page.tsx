@@ -53,7 +53,7 @@ export default function Inicio() {
 
         <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {viajes.map((viaje) => (
-            <li key={viaje.slug} className="flex">
+            <li key={viaje.slug} className="row-span-4 grid grid-rows-subgrid gap-0">
               <TarjetaViaje viaje={viaje} />
             </li>
           ))}

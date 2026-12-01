@@ -20,23 +20,30 @@ export function TarjetaViaje({ viaje, href = `/viajes/${viaje.slug}` }: Props) {
   const resumen = `${viaje.destino}, ${dur.valor} ${dur.etiqueta}, salida ${fechaCorta(viaje.salida)}`;
 
   return (
-    <article className="relative flex w-full flex-col overflow-hidden rounded-3xl border-2 border-selva bg-crema has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-selva">
+    /*
+     * 4 filas (foto · nombre · cajitas · precio) en subgrid: dentro de una grilla
+     * con `grid-rows-subgrid row-span-4`, las tarjetas de la misma fila comparten
+     * la altura de cada parte. Un nombre de 2 renglones no desacomoda las cajitas.
+     */
+    <article className="relative row-span-4 grid w-full grid-rows-subgrid gap-0 overflow-hidden rounded-3xl border-2 border-selva bg-crema has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-selva">
       <FotoViaje
         viaje={viaje}
         sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
       />
 
-      <div className="flex flex-1 flex-col gap-5 p-6">
-        <div className="flex flex-col">
-          <span className="leading-tight">{etiquetaLinea[viaje.linea]}</span>
-          <Titulo nivel={3} tamaño={2}>
-            {viaje.destino}
-          </Titulo>
-        </div>
+      <div className="flex flex-col px-6 pt-6">
+        <span className="leading-tight">{etiquetaLinea[viaje.linea]}</span>
+        <Titulo nivel={3} tamaño={2}>
+          {viaje.destino}
+        </Titulo>
+      </div>
 
+      <div className="px-6 pt-5">
         <DatosViaje viaje={viaje} />
+      </div>
 
-        <div className="mt-auto flex flex-col gap-4 rounded-2xl bg-selva p-4 text-crema">
+      <div className="flex flex-col justify-end px-6 pt-5 pb-6">
+        <div className="flex flex-col gap-4 rounded-2xl bg-selva p-4 text-crema">
           <p className="flex flex-col">
             <span>Precio por persona</span>
             <span className="text-2xl font-extrabold">
