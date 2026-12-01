@@ -1,21 +1,22 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
-type Variante = "primario" | "secundario";
+type Variante = "primario" | "secundario" | "primarioSobreSelva";
 
 const base =
-  "inline-flex min-h-boton items-center justify-center gap-2 rounded-full border-2 border-selva " +
+  "inline-flex min-h-boton items-center justify-center gap-2 rounded-full border-2 " +
   "px-8 py-3 text-lg font-semibold text-selva transition-colors " +
-  "hover:bg-selva hover:text-crema " +
-  "disabled:cursor-not-allowed disabled:border-dashed disabled:bg-crema disabled:text-selva";
+  "disabled:cursor-not-allowed disabled:border-dashed disabled:border-selva disabled:bg-crema disabled:text-selva";
 
 const variantes: Record<Variante, string> = {
   // Fondo Sol, texto Selva (7,6:1). Borde Selva porque Sol sobre Crema
   // da solo 1,7:1 y el botón tiene que distinguirse del fondo.
   // Nunca texto crema sobre sol.
-  primario: "bg-sol",
+  primario: "border-selva bg-sol hover:bg-selva hover:text-crema",
   // Para una acción secundaria: no compite con el primario.
-  secundario: "bg-crema",
+  secundario: "border-selva bg-crema hover:bg-selva hover:text-crema",
+  // Botón Sol dentro de un bloque Selva: el hover pasa a Crema.
+  primarioSobreSelva: "border-sol bg-sol hover:border-crema hover:bg-crema",
 };
 
 type PropsComunes = {

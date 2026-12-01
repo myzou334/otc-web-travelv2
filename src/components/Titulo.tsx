@@ -9,19 +9,22 @@ const tamaños: Record<Nivel, string> = {
 };
 
 type Props = {
+  /** Nivel semántico (h1, h2, h3). */
   nivel?: Nivel;
+  /** Tamaño visual, si tiene que diferir del nivel. Por defecto = nivel. */
+  tamaño?: Nivel;
   children: ReactNode;
   className?: string;
   id?: string;
 };
 
-/** Títulos en Plus Jakarta Sans ExtraBold, color Selva. */
-export function Titulo({ nivel = 2, children, className = "", id }: Props) {
+/** Títulos en Plus Jakarta Sans ExtraBold. El color se hereda (Selva por defecto). */
+export function Titulo({ nivel = 2, tamaño, children, className = "", id }: Props) {
   const Etiqueta = `h${nivel}` as const;
   return (
     <Etiqueta
       id={id}
-      className={`font-extrabold text-balance text-selva ${tamaños[nivel]} ${className}`}
+      className={`font-extrabold text-balance ${tamaños[tamaño ?? nivel]} ${className}`}
     >
       {children}
     </Etiqueta>

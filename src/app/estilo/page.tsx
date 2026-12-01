@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Boton } from "@/components/Boton";
 import { FotoPendiente, Tarjeta } from "@/components/Tarjeta";
 import { Titulo } from "@/components/Titulo";
+import { TarjetaA, TarjetaB, TarjetaC } from "./VariantesTarjeta";
 
 export const metadata: Metadata = {
   title: "Guía de estilo · OTC Travel Club",
@@ -176,7 +177,29 @@ export default function EstiloPage() {
         </div>
       </Seccion>
 
-      <Seccion titulo="Tarjeta">
+      <Seccion titulo="Tarjeta de viaje · 3 propuestas">
+        <p>
+          Elegí una (o pedí una mezcla). Mismo viaje de ejemplo en las tres; no
+          es un viaje real.
+        </p>
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {(
+            [
+              ["A · Foto protagonista", "Etiqueta de la línea sobre la foto, datos con íconos.", TarjetaA],
+              ["B · Ficha de datos", "Noches, salida y lugares en grande; precio en bloque Selva.", TarjetaB],
+              ["C · Pasaje", "Forma de pasaje con troquel y la ruta curva en Sol.", TarjetaC],
+            ] as const
+          ).map(([nombre, nota, Componente]) => (
+            <div key={nombre} className="flex flex-col gap-3">
+              <Titulo nivel={3}>{nombre}</Titulo>
+              <p>{nota}</p>
+              <Componente />
+            </div>
+          ))}
+        </div>
+      </Seccion>
+
+      <Seccion titulo="Tarjeta base (actual)">
         <p>
           Una tarjeta, una acción. Este es un ejemplo de diseño, no un viaje
           real.
