@@ -1,26 +1,61 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Tokens de diseño — OTC Travel Club
+ * Fuente de verdad: docs/brief.md
+ *
+ * Se borran la paleta y la escala de tamaños de Tailwind (`initial`)
+ * para que SOLO existan los 3 colores aprobados y ningún tamaño < 18 px.
+ */
+@theme {
+  /* Colores: solo estos tres. Nunca texto crema sobre sol. */
+  --color-*: initial;
+  --color-crema: #f9ece5; /* fondo */
+  --color-selva: #0c2b21; /* logo y texto */
+  --color-sol: #f2a93b; /* ruta del logo y botones */
+
+  /* Tipografía */
+  --font-*: initial;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+
+  --font-weight-*: initial;
+  --font-weight-normal: 400; /* texto */
+  --font-weight-semibold: 600; /* botones */
+  --font-weight-extrabold: 800; /* títulos */
+
+  /* Tamaños: el mínimo es 18 px (text-base). No existen text-xs ni text-sm. */
+  --text-*: initial;
+  --text-base: 1.125rem; /* 18 px — texto */
+  --text-base--line-height: 1.6;
+  --text-lg: 1.25rem; /* 20 px — texto destacado, botones */
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.5rem; /* 24 px — título 3 */
+  --text-xl--line-height: 1.35;
+  --text-2xl: 1.875rem; /* 30 px — título 2 */
+  --text-2xl--line-height: 1.25;
+  --text-3xl: 2.25rem; /* 36 px — título 1 en celular */
+  --text-3xl--line-height: 1.15;
+  --text-4xl: 3rem; /* 48 px — título 1 en compu */
+  --text-4xl--line-height: 1.1;
+
+  /* Botones grandes: alto mínimo cómodo para el dedo */
+  --spacing-boton: 3.5rem; /* 56 px */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--color-crema);
+  color: var(--color-selva);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
+  font-weight: var(--font-weight-normal);
+}
+
+/* Foco visible y grueso para quien navega con teclado */
+:focus-visible {
+  outline: 3px solid var(--color-selva);
+  outline-offset: 3px;
 }

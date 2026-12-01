@@ -10,7 +10,7 @@ Público núcleo: jubilados. Se diseña para el más exigente.
 
 ## Reglas que nunca se rompen
 
-1. **Solo 3 colores:** Crema `#F9ECE5` (fondo), Selva `#0C2B21` (logo y texto), Sol `#F2A93B` (ruta del logo y botones). Nunca texto crema sobre sol. Nada de grises, blancos ni otros colores.
+1. **Solo 3 colores:** Crema `#F9ECE5` (fondo), Selva `#0C2B21` (logo y texto), Sol `#F2A93B` (ruta del logo y botones). Nunca texto crema sobre sol. Sol nunca como color de texto (1,7:1 sobre crema). Nada de grises, blancos ni otros colores. Los tokens están en `src/app/globals.css`; la paleta y la escala de Tailwind están borradas a propósito.
 2. **Tipografía:** Plus Jakarta Sans. ExtraBold títulos, SemiBold botones, Regular texto.
 3. **Texto mínimo 18 px.** Contraste AA. Botones grandes.
 4. **Una acción por pantalla.**
