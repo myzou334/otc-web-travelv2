@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Boton } from "@/components/Boton";
-import { FotoPendiente, Tarjeta } from "@/components/Tarjeta";
+import { TarjetaViaje } from "@/components/TarjetaViaje";
 import { Titulo } from "@/components/Titulo";
-import { TarjetaA, TarjetaB, TarjetaC } from "./VariantesTarjeta";
+import type { Viaje } from "@/types/viaje";
 
 export const metadata: Metadata = {
   title: "Guía de estilo · OTC Travel Club",
@@ -51,6 +51,47 @@ const tamaños = [
   { clase: "text-xl", px: "24 px", uso: "Título 3" },
   { clase: "text-lg", px: "20 px", uso: "Botones, texto destacado" },
   { clase: "text-base", px: "18 px", uso: "Texto (mínimo)" },
+];
+
+// Ejemplos de diseño (datos del brief + precios de formato). NO son viajes reales.
+const base: Viaje = {
+  slug: "ejemplo",
+  linea: "Viajes nacionales",
+  destino: "Bariloche",
+  noches: 7,
+  salida: "2027-03-14",
+  lugares: 20,
+  precio: { monto: null, moneda: "ARS" },
+};
+
+const ejemplosTarjeta: { nota: string; viaje: Viaje }[] = [
+  { nota: "Normal · precio pendiente", viaje: base },
+  {
+    nota: "Quedan pocos lugares · precio en pesos (formato)",
+    viaje: { ...base, lugares: 4, precio: { monto: 1234567, moneda: "ARS" } },
+  },
+  {
+    nota: "Completo",
+    viaje: { ...base, lugares: 0 },
+  },
+  {
+    nota: "Viaje de un día",
+    viaje: {
+      ...base,
+      linea: "Experiencias en CABA",
+      destino: "[Experiencia de ejemplo]",
+      noches: 0,
+    },
+  },
+  {
+    nota: "Internacional · precio en dólares (formato)",
+    viaje: {
+      ...base,
+      linea: "Viajes internacionales",
+      destino: "[Destino de ejemplo]",
+      precio: { monto: 1234, moneda: "USD" },
+    },
+  },
 ];
 
 function Seccion({
@@ -177,53 +218,18 @@ export default function EstiloPage() {
         </div>
       </Seccion>
 
-      <Seccion titulo="Tarjeta de viaje · 3 propuestas">
+      <Seccion titulo="Tarjeta de viaje">
         <p>
-          Elegí una (o pedí una mezcla). Mismo viaje de ejemplo en las tres; no
-          es un viaje real.
+          Toda la tarjeta se puede tocar; la única acción es &quot;Ver este
+          viaje&quot;. Estos son ejemplos de diseño, no viajes reales.
         </p>
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {(
-            [
-              ["A · Foto protagonista", "Etiqueta de la línea sobre la foto, datos con íconos.", TarjetaA],
-              ["B · Ficha de datos", "Noches, salida y lugares en grande; precio en bloque Selva.", TarjetaB],
-              ["C · Pasaje", "Forma de pasaje con troquel y la ruta curva en Sol.", TarjetaC],
-            ] as const
-          ).map(([nombre, nota, Componente]) => (
-            <div key={nombre} className="flex flex-col gap-3">
-              <Titulo nivel={3}>{nombre}</Titulo>
-              <p>{nota}</p>
-              <Componente />
+          {ejemplosTarjeta.map(({ nota, viaje }) => (
+            <div key={nota} className="flex flex-col gap-3">
+              <p className="font-semibold">{nota}</p>
+              <TarjetaViaje viaje={viaje} href="#" />
             </div>
           ))}
-        </div>
-      </Seccion>
-
-      <Seccion titulo="Tarjeta base (actual)">
-        <p>
-          Una tarjeta, una acción. Este es un ejemplo de diseño, no un viaje
-          real.
-        </p>
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <Tarjeta
-            imagen={<FotoPendiente />}
-            accion={
-              <Boton href="#" anchoCompleto>
-                Ver este viaje
-              </Boton>
-            }
-          >
-            <Titulo nivel={3}>Bariloche</Titulo>
-            <ul className="flex flex-col gap-1">
-              <li>7 noches</li>
-              <li>Salida 14/3</li>
-              <li>20 lugares</li>
-            </ul>
-            <p className="flex flex-col">
-              <span>Precio por persona</span>
-              <span className="text-xl font-extrabold">[Precio pendiente]</span>
-            </p>
-          </Tarjeta>
         </div>
       </Seccion>
     </main>

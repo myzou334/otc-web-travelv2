@@ -33,7 +33,7 @@ export function FotoPendiente({ texto = "Foto pendiente" }: { texto?: string }) 
     <div
       role="img"
       aria-label={texto}
-      className="flex aspect-[4/3] items-center justify-center bg-selva p-6 text-center text-lg font-semibold text-crema"
+      className="flex aspect-[4/3] items-end justify-center bg-selva p-6 text-center text-lg font-semibold text-crema"
     >
       [{texto}]
     </div>
