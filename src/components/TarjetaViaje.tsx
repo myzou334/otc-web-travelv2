@@ -17,8 +17,9 @@ const etiquetaLinea: Record<Linea, string> = {
   "Transporte y asistencia": "Transporte y asistencia",
 };
 
+/** Etiqueta compacta sobre la foto: una sola, en la esquina, y solo si hay aviso de cupo. */
 const chip =
-  "rounded-full border-2 border-selva px-4 py-1 font-semibold whitespace-nowrap";
+  "absolute left-3 top-3 rounded-full border-2 border-selva px-3 py-0.5 font-semibold leading-snug whitespace-nowrap";
 
 type Props = {
   viaje: Viaje;
@@ -65,21 +66,21 @@ export function TarjetaViaje({ viaje, href = `/viajes/${viaje.slug}` }: Props) {
         ) : (
           <FotoPendiente />
         )}
-        <div className="absolute left-4 top-4 flex flex-col items-start gap-2">
-          <span className={`${chip} bg-crema`}>{etiquetaLinea[viaje.linea]}</span>
-          {pocos && (
-            <span className={`${chip} bg-sol`}>
-              {viaje.lugares === 1 ? "Queda 1 lugar" : `Quedan ${viaje.lugares} lugares`}
-            </span>
-          )}
-          {completo && <span className={`${chip} bg-crema`}>Completo</span>}
-        </div>
+        {pocos && (
+          <span className={`${chip} bg-sol`}>
+            {viaje.lugares === 1 ? "Queda 1 lugar" : `Quedan ${viaje.lugares} lugares`}
+          </span>
+        )}
+        {completo && <span className={`${chip} bg-crema`}>Completo</span>}
       </div>
 
       <div className="flex flex-1 flex-col gap-5 p-6">
-        <Titulo nivel={3} tamaño={2}>
-          {viaje.destino}
-        </Titulo>
+        <div className="flex flex-col gap-1">
+          <span className="font-semibold">{etiquetaLinea[viaje.linea]}</span>
+          <Titulo nivel={3} tamaño={2}>
+            {viaje.destino}
+          </Titulo>
+        </div>
 
         <dl className="grid grid-cols-3 gap-2">
           {datos.map((d) => (
