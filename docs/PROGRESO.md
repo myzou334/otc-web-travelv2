@@ -33,3 +33,4 @@ Una entrada por etapa terminada (5 líneas máximo).
 - Número de WhatsApp en un solo lugar: `src/lib/contacto.ts` (hoy `null` → abre WhatsApp sin contacto y muestra "[WhatsApp pendiente]").
 - "Prefiero que me llamen" → `/viajes/[slug]/que-me-llamen`: nombre + teléfono, validación en el servidor, confirmación. Todavía NO se guarda (opción A: se conecta a Supabase en la Etapa 6).
 - Detalle y formulario con `instant = false` (página completa de una vez, sin esqueleto). Revisar en la Etapa 7.
+- Agregado: mail opcional + casilla "Quiero recibir promociones" (desmarcada, Ley 25.326) en "Que me llamen". Bloque "Sumate al club" en el pie → Etapa 5; guardado y baja → Etapa 6.

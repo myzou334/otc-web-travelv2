@@ -28,13 +28,13 @@ Una etapa por vez. Al terminar cada una: mostrar el resultado, esperar el OK y a
 
 ## Etapa 5 — Pie legal, condiciones y reclamos
 
-**Objetivo:** pie con datos de la empresa, CUIT, links a condiciones y al canal de reclamos (Defensa del Consumidor), más las páginas de condiciones y reclamos.
+**Objetivo:** pie con datos de la empresa, CUIT, links a condiciones y al canal de reclamos (Defensa del Consumidor), más las páginas de condiciones y reclamos. Sumar en el pie un bloque "Sumate al club" para dejar el mail y recibir promociones (casilla de consentimiento desmarcada, Ley 25.326).
 
 **Terminada cuando:** el pie aparece en todas las páginas; las páginas `/condiciones` y `/reclamos` existen; todos los datos legales faltantes figuran como placeholder visible.
 
 ## Etapa 6 — Supabase y carga de viajes
 
-**Objetivo:** tabla de viajes en Supabase que reemplaza al archivo local, y una forma simple de cargar viajes reales.
+**Objetivo:** tabla de viajes en Supabase que reemplaza al archivo local, y una forma simple de cargar viajes reales. Guardar también los pedidos de "Que me llamen" y los mails para promociones (con fecha y origen del consentimiento, y forma de darse de baja).
 
 **Terminada cuando:** la web lee los viajes desde Supabase; se puede cargar, editar y despublicar un viaje sin tocar código; las claves están en variables de entorno y no en el repositorio.
 
