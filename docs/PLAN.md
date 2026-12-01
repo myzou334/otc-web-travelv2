@@ -40,7 +40,7 @@ Una etapa por vez. Al terminar cada una: mostrar el resultado, esperar el OK y a
 
 ## Etapa 7 — Revisión: celular, accesibilidad y velocidad
 
-**Objetivo:** revisar todo en celular, corregir accesibilidad (contraste AA, tamaños, foco, textos alternativos) y optimizar velocidad.
+**Objetivo:** revisar todo en celular, corregir accesibilidad (contraste AA, tamaños, foco, textos alternativos) y optimizar velocidad. Sumar animaciones sutiles (respuesta al tocar la tarjeta, transición tarjeta → detalle) que se desactiven con "reducir movimiento". Nada de animaciones al hacer scroll ni fotos que se muevan solas.
 
 **Terminada cuando:** Lighthouse en celular da 90 o más en Accesibilidad y Rendimiento; se recorrió el flujo completo (inicio → detalle → WhatsApp / "Que me llamen") en un celular real; no queda texto de menos de 18 px.
 

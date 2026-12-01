@@ -14,3 +14,9 @@ Una entrada por etapa terminada (5 líneas máximo).
 - Plus Jakarta Sans (400/600/800) vía `next/font`. Contrastes medidos: Selva/Crema 13,1:1 · Selva/Sol 7,6:1.
 - Componentes: `Boton` (56 px), `Titulo` (h1–h3), `Tarjeta`, `FotoPendiente` y `TarjetaViaje` (propuesta B elegida: ficha de datos, toda tocable, aviso de cupo sobre la foto, línea en Regular).
 - `/estilo` (noindex) muestra todo. Pendiente del cliente: umbral "quedan pocos" (hoy 5), qué hacer con viajes completos, moneda de internacionales.
+
+## Etapa 2 — Inicio
+
+- `/`: encabezado con logo en texto (en todas las páginas), header con foto de playa (placeholder) y bloque Selva con título.
+- "Próximas salidas": grilla 1/2/3 columnas con 6 viajes de ejemplo de `src/data/viajes.ts` (precios en null, aviso visible de ejemplo).
+- Sin buscador ni filtros. Los links "Ver este viaje" van a `/viajes/[slug]` (dan 404 hasta la Etapa 3).

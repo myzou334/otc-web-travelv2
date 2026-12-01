@@ -50,7 +50,7 @@ export function TarjetaViaje({ viaje, href = `/viajes/${viaje.slug}` }: Props) {
   const resumen = `${viaje.destino}, ${dur.valor} ${dur.etiqueta}, salida ${salida}`;
 
   return (
-    <article className="relative flex flex-col overflow-hidden rounded-3xl border-2 border-selva bg-crema has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-selva">
+    <article className="relative flex w-full flex-col overflow-hidden rounded-3xl border-2 border-selva bg-crema has-[a:focus-visible]:outline-3 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-selva">
       {/* Foto + etiquetas */}
       <div className="relative">
         {viaje.foto ? (
