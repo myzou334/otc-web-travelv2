@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { TarjetaViaje } from "@/components/TarjetaViaje";
-import fotoHeader from "@/assets/fotos/header-playa.jpg";
+// Foto: Raphael Souza en Unsplash (Copacabana, Río de Janeiro). Licencia Unsplash.
+import fotoHeader from "@/assets/fotos/header-copacabana.jpg";
 import { Titulo } from "@/components/Titulo";
 import { VIAJES_SON_EJEMPLO, viajes } from "@/data/viajes";
 
@@ -13,17 +14,17 @@ export default function Inicio() {
         <div className="relative aspect-[16/10] overflow-hidden rounded-3xl bg-selva sm:aspect-[16/9] md:aspect-[21/9]">
           <Image
             src={fotoHeader}
-            alt="Playa con palmeras al atardecer"
+            alt="Palmeras y puesto de guardavidas en Copacabana al atardecer"
             fill
             preload
             placeholder="blur"
             sizes="(min-width: 1152px) 1088px, 100vw"
-            className="object-cover object-[30%_60%]"
+            className="object-cover object-center"
           />
         </div>
 
         {/* Bloque Selva sólido: el texto nunca depende de la foto para leerse. */}
-        <div className="relative mx-4 -mt-10 flex flex-col gap-2 rounded-3xl border-2 border-crema bg-selva p-6 text-crema md:absolute md:bottom-8 md:right-8 md:mx-0 md:mt-0 md:max-w-xl md:p-8">
+        <div className="relative mx-4 -mt-10 flex flex-col gap-2 rounded-3xl border-2 border-crema bg-selva p-6 text-crema md:absolute md:bottom-8 md:left-8 md:mx-0 md:mt-0 md:max-w-sm md:p-8">
           <Titulo nivel={1} id="titulo-inicio">
             Viajes, escapadas y experiencias
           </Titulo>
