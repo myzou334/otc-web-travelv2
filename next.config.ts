@@ -21,6 +21,12 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: patronFotosSupabase(),
   },
+  experimental: {
+    serverActions: {
+      // Las fotos de los viajes se suben desde /admin (hasta 5 MB). El límite por defecto es 1 MB.
+      bodySizeLimit: "6mb",
+    },
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

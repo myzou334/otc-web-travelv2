@@ -1,6 +1,7 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { SUPABASE_KEY, SUPABASE_URL, supabaseConfigurado } from "./config";
 
 /**
@@ -28,6 +29,8 @@ export async function clienteConSesion() {
 
 /** El usuario logueado, si es admin. Si no, null. */
 export async function adminActual() {
+  // Todo lo del panel se arma en el momento (la sesión usa la hora actual): nada de prerender.
+  await connection();
   if (!supabaseConfigurado) return null;
   const supabase = await clienteConSesion();
   const { data } = await supabase.auth.getUser();
