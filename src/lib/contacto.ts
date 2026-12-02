@@ -22,10 +22,15 @@ export function mensajeWhatsApp(viaje: Viaje): string {
   return `Hola, quiero anotarme: ${viaje.destino}, ${cuando}. ¿Me pasan más info?`;
 }
 
-/** Link que abre WhatsApp (app en el celular, web en la compu) con el mensaje escrito. */
-export function linkWhatsApp(viaje: Viaje): string {
-  const texto = encodeURIComponent(mensajeWhatsApp(viaje));
+/** Link que abre WhatsApp (app en el celular, web en la compu) con un mensaje escrito. */
+export function linkWhatsAppTexto(mensaje: string): string {
+  const texto = encodeURIComponent(mensaje);
   return WHATSAPP_NUMERO
     ? `https://wa.me/${WHATSAPP_NUMERO}?text=${texto}`
     : `https://wa.me/?text=${texto}`;
+}
+
+/** WhatsApp con el mensaje del viaje (viaje + fecha). */
+export function linkWhatsApp(viaje: Viaje): string {
+  return linkWhatsAppTexto(mensajeWhatsApp(viaje));
 }

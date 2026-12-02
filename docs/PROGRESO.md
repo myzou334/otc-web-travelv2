@@ -34,3 +34,10 @@ Una entrada por etapa terminada (5 líneas máximo).
 - "Prefiero que me llamen" → `/viajes/[slug]/que-me-llamen`: nombre + teléfono, validación en el servidor, confirmación. Todavía NO se guarda (opción A: se conecta a Supabase en la Etapa 6).
 - Detalle y formulario con `instant = false` (página completa de una vez, sin esqueleto). Revisar en la Etapa 7.
 - Agregado: mail opcional + casilla "Quiero recibir promociones" (desmarcada, Ley 25.326) en "Que me llamen". Bloque "Sumate al club" en el pie → Etapa 5; guardado y baja → Etapa 6.
+
+## Etapa 5 — Pie legal, condiciones y reclamos
+
+- Pie en todas las páginas (fondo Selva): "Sumate al club" (mail para promociones), datos de la empresa, contacto y links legales. Datos legales en un solo lugar: `src/lib/empresa.ts` (todos pendientes).
+- Páginas `/condiciones`, `/reclamos` y `/arrepentimiento` (Res. 424/2020): solo hechos del brief; texto legal como placeholder para el asesor del cliente.
+- Reclamos → página oficial vigente de Defensa del Consumidor (la Res. 274/2021 fue derogada por la Disp. 890/2025).
+- "Sumate al club" valida y confirma; todavía no guarda (Etapa 6). Validación de mail compartida en `src/lib/validar.ts`.

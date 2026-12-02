@@ -130,8 +130,8 @@ export default async function DetalleViaje({ params }: PageProps<"/viajes/[slug]
 
   return (
     <>
-      {/* pb grande en celular: deja lugar para la barra fija */}
-      <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pb-40 md:px-8 lg:pb-16">
+      {/* El lugar para la barra fija lo deja el <body> (ver layout) */}
+      <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pb-16 md:px-8">
         <Link
           href="/"
           className="inline-flex min-h-11 items-center self-start font-semibold underline decoration-2 underline-offset-4"
@@ -233,7 +233,7 @@ export default async function DetalleViaje({ params }: PageProps<"/viajes/[slug]
       </main>
 
       {/* Celular y tablet: barra fija abajo con el precio y el botón */}
-      <div className="fixed inset-x-0 bottom-0 z-10 border-t-2 border-selva bg-crema px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
+      <div className="barra-fija fixed inset-x-0 bottom-0 z-10 border-t-2 border-selva bg-crema px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
         <div className="mx-auto flex max-w-xl flex-col gap-2">
           <p className="flex flex-wrap items-baseline justify-between gap-x-3">
             <span>Precio por persona</span>

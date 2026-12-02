@@ -1,6 +1,7 @@
 "use server";
 
 import { buscarViaje } from "@/data/viajes";
+import { esMailValido, soloDigitos } from "@/lib/validar";
 
 type Campos = { nombre: string; telefono: string; email: string; promociones: boolean };
 type Errores = { nombre?: string; telefono?: string; email?: string };
@@ -10,15 +11,6 @@ export type EstadoPedido =
   | { estado: "error"; errores: Errores; valores: Campos }
   | ({ estado: "ok" } & Campos);
 
-/** Deja solo los dígitos: "+54 9 11 5555-5555" → "5491155555555". */
-function soloDigitos(texto: string) {
-  return texto.replace(/\D/g, "");
-}
-
-/** Cualquier mail (Gmail, Hotmail, del trabajo…), no solo Gmail. */
-function esMailValido(email: string) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
-}
 
 /**
  * Pedido de "Que me llamen": nombre + teléfono, y opcionalmente mail
