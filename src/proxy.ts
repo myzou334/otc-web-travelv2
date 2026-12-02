@@ -9,7 +9,9 @@ export async function proxy(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "";
   // Sin claves válidas, el panel muestra "Falta configurar Supabase".
-  if (!url.startsWith("https://") || !key || key.includes("xxxx")) return NextResponse.next();
+  if (!url.startsWith("https://") || url.includes("xxxx") || !key || key.includes("xxxx")) {
+    return NextResponse.next();
+  }
 
   let respuesta = NextResponse.next({ request });
   const supabase = createServerClient(url, key, {

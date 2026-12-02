@@ -8,7 +8,9 @@ export const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? 
 
 /** La URL tiene que ser https://… y la clave no puede ser la del ejemplo. */
 function clavesValidas(): boolean {
-  if (!SUPABASE_URL || !SUPABASE_KEY || SUPABASE_KEY.includes("xxxx")) return false;
+  // "xxxx" = todavía es el valor de ejemplo de .env.example
+  if (!SUPABASE_URL || !SUPABASE_KEY) return false;
+  if (SUPABASE_URL.includes("xxxx") || SUPABASE_KEY.includes("xxxx")) return false;
   try {
     return new URL(SUPABASE_URL).protocol === "https:";
   } catch {
