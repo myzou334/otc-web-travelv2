@@ -1,13 +1,25 @@
 import type { NextConfig } from "next";
 
 // Fotos de los viajes: se suben desde /admin al almacenamiento público de Supabase.
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+// Si la URL de .env.local está mal (ej.: pegaron la clave en su lugar), se avisa y la web sigue andando.
+function patronFotosSupabase(): URL[] {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  if (!url) return [];
+  try {
+    const base = new URL(url);
+    if (base.protocol !== "https:") throw new Error("no es https");
+    return [new URL(`${base.origin}/storage/v1/object/public/fotos/**`)];
+  } catch {
+    console.warn(
+      "⚠ NEXT_PUBLIC_SUPABASE_URL en .env.local no es una URL válida (tiene que ser https://xxxx.supabase.co).",
+    );
+    return [];
+  }
+}
 
 const nextConfig: NextConfig = {
   images: {
-    remotePatterns: supabaseUrl
-      ? [new URL(`${supabaseUrl.replace(/\/$/, "")}/storage/v1/object/public/fotos/**`)]
-      : [],
+    remotePatterns: patronFotosSupabase(),
   },
   cacheComponents: true,
   partialPrefetching: true,

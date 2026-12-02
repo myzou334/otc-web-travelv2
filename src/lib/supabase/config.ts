@@ -6,5 +6,15 @@
 export const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
 export const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "";
 
-/** Sin claves, la web funciona con los viajes de ejemplo y los formularios no guardan. */
-export const supabaseConfigurado = Boolean(SUPABASE_URL && SUPABASE_KEY);
+/** La URL tiene que ser https://… y la clave no puede ser la del ejemplo. */
+function clavesValidas(): boolean {
+  if (!SUPABASE_URL || !SUPABASE_KEY || SUPABASE_KEY.includes("xxxx")) return false;
+  try {
+    return new URL(SUPABASE_URL).protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+/** Sin claves válidas, la web funciona con los viajes de ejemplo y los formularios no guardan. */
+export const supabaseConfigurado = clavesValidas();

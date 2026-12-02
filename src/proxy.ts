@@ -6,9 +6,10 @@ import { NextResponse, type NextRequest } from "next/server";
  * (cookies) y manda a /admin/ingresar a quien no inició sesión.
  */
 export async function proxy(request: NextRequest) {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  if (!url || !key) return NextResponse.next(); // Sin Supabase, el panel avisa que falta configurarlo.
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "";
+  // Sin claves válidas, el panel muestra "Falta configurar Supabase".
+  if (!url.startsWith("https://") || !key || key.includes("xxxx")) return NextResponse.next();
 
   let respuesta = NextResponse.next({ request });
   const supabase = createServerClient(url, key, {
