@@ -6,8 +6,8 @@ function patronFotosSupabase(): URL[] {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   if (!url) return [];
   try {
-    const base = new URL(url);
-    if (base.protocol !== "https:") throw new Error("no es https");
+    const base = new URL(url.trim()); // .origin descarta "/rest/v1/" si lo pegaron
+    if (base.protocol !== "https:" || url.includes("xxxx")) throw new Error("no válida");
     return [new URL(`${base.origin}/storage/v1/object/public/fotos/**`)];
   } catch {
     console.warn(

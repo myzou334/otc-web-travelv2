@@ -1,20 +1,17 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { SUPABASE_KEY, SUPABASE_URL, supabaseConfigurado } from "@/lib/supabase/config";
 
 /**
  * Corre antes de cada pedido a /admin: renueva la sesión de Supabase
  * (cookies) y manda a /admin/ingresar a quien no inició sesión.
  */
 export async function proxy(request: NextRequest) {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
-  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "";
   // Sin claves válidas, el panel muestra "Falta configurar Supabase".
-  if (!url.startsWith("https://") || url.includes("xxxx") || !key || key.includes("xxxx")) {
-    return NextResponse.next();
-  }
+  if (!supabaseConfigurado) return NextResponse.next();
 
   let respuesta = NextResponse.next({ request });
-  const supabase = createServerClient(url, key, {
+  const supabase = createServerClient(SUPABASE_URL, SUPABASE_KEY, {
     cookies: {
       getAll() {
         return request.cookies.getAll();

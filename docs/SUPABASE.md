@@ -13,6 +13,7 @@ Se hace una sola vez. Lleva unos 15 minutos.
 1. En el proyecto: **SQL Editor → New query**.
 2. Pegá **todo** el contenido de `supabase/migrations/0001_inicial.sql` y tocá **Run**.
 3. Tiene que decir *Success*. Se crean: `viajes`, `pedidos`, `suscriptores`, `admins` y el lugar para las fotos.
+4. **New query** otra vez: pegá todo `supabase/migrations/0002_permisos.sql` y tocá **Run**. Da los permisos de lectura y escritura justos (sin esto la web da "permission denied").
 
 ## 3. Cerrar el registro público
 
@@ -34,7 +35,7 @@ Para sumar otra persona al panel, repetí este paso.
 
 ## 5. Pasar las claves a la web
 
-1. **Project Settings → API Keys**: copiá la **Project URL** y la **Publishable key**.
+1. **Project Settings → API Keys**: copiá la **Publishable key**. Y del botón **Connect** (o **Data API**), la **Project URL**: `https://<id>.supabase.co` (si pegás la que termina en `/rest/v1/` también anda).
    ⚠️ Nunca copies la *secret* / *service_role* key.
 2. En la carpeta del proyecto, copiá `.env.example` como `.env.local` y pegá los dos valores.
 3. Reiniciá `npm run dev`.
