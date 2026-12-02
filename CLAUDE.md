@@ -42,4 +42,6 @@ npm run lint    # ESLint
 
 ## Stack
 
-Next.js (App Router, TypeScript, carpeta `src/`) + Tailwind CSS v4. Supabase se suma en la Etapa 6.
+Next.js (App Router, TypeScript, carpeta `src/`) + Tailwind CSS v4 + Supabase (viajes, pedidos, suscriptores, panel `/admin`).
+Claves en `.env.local` (ver `.env.example`); sin claves la web usa los viajes de ejemplo. Estructura de la base: `supabase/migrations/`. Guía: [docs/SUPABASE.md](docs/SUPABASE.md).
+Páginas públicas en `src/app/(sitio)/` (con encabezado y pie); panel en `src/app/admin/`.

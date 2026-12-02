@@ -6,7 +6,7 @@ import { Boton } from "@/components/Boton";
 import { DatosViaje, etiquetaLinea } from "@/components/DatosViaje";
 import { FotoViaje } from "@/components/FotoViaje";
 import { Titulo } from "@/components/Titulo";
-import { buscarViaje, viajes } from "@/data/viajes";
+import { obtenerViaje, slugsDeViajes } from "@/data/viajes";
 import { linkWhatsApp, WHATSAPP_NUMERO } from "@/lib/contacto";
 import { duracion, fechaLarga, precio } from "@/lib/formato";
 import type { Viaje } from "@/types/viaje";
@@ -20,14 +20,14 @@ export const instant = false;
 
 /** Una página por viaje, generada de antemano. */
 export function generateStaticParams() {
-  return viajes.map((v) => ({ slug: v.slug }));
+  return slugsDeViajes();
 }
 
 export async function generateMetadata({
   params,
 }: PageProps<"/viajes/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const viaje = buscarViaje(slug);
+  const viaje = await obtenerViaje(slug);
   if (!viaje) return {};
   const dur = duracion(viaje.noches);
   return {
@@ -123,7 +123,7 @@ function LinkQueMeLlamen({ slug }: { slug: string }) {
 
 export default async function DetalleViaje({ params }: PageProps<"/viajes/[slug]">) {
   const { slug } = await params;
-  const viaje = buscarViaje(slug);
+  const viaje = await obtenerViaje(slug);
   if (!viaje) notFound();
 
   const esDeUnDia = viaje.noches === 0;

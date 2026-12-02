@@ -3,9 +3,11 @@ import { TarjetaViaje } from "@/components/TarjetaViaje";
 // Foto: Raphael Souza en Unsplash (Copacabana, Río de Janeiro). Licencia Unsplash.
 import fotoHeader from "@/assets/fotos/header-copacabana.jpg";
 import { Titulo } from "@/components/Titulo";
-import { VIAJES_SON_EJEMPLO, viajes } from "@/data/viajes";
+import { obtenerViajes } from "@/data/viajes";
 
-export default function Inicio() {
+export default async function Inicio() {
+  const { viajes, sonEjemplo } = await obtenerViajes();
+
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-4 pb-16 md:gap-14 md:px-8">
       {/* Header: foto de playa + título. Sin buscador ni filtros. */}
@@ -45,9 +47,15 @@ export default function Inicio() {
           Próximas salidas
         </Titulo>
 
-        {VIAJES_SON_EJEMPLO && (
+        {sonEjemplo && (
           <p className="rounded-2xl border-2 border-dashed border-selva px-5 py-3 font-semibold">
             [Viajes de ejemplo · los reales los pasa el cliente]
+          </p>
+        )}
+
+        {viajes.length === 0 && (
+          <p className="text-lg">
+            Estamos armando las próximas salidas. Escribinos por WhatsApp y te contamos.
           </p>
         )}
 

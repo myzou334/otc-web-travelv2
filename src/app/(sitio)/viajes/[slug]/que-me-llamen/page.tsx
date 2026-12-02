@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Titulo } from "@/components/Titulo";
-import { buscarViaje, viajes } from "@/data/viajes";
+import { obtenerViaje, slugsDeViajes } from "@/data/viajes";
 import { fechaLarga } from "@/lib/formato";
 import { FormQueMeLlamen } from "./FormQueMeLlamen";
 
@@ -10,14 +10,14 @@ import { FormQueMeLlamen } from "./FormQueMeLlamen";
 export const instant = false;
 
 export function generateStaticParams() {
-  return viajes.map((v) => ({ slug: v.slug }));
+  return slugsDeViajes();
 }
 
 export async function generateMetadata({
   params,
 }: PageProps<"/viajes/[slug]/que-me-llamen">): Promise<Metadata> {
   const { slug } = await params;
-  const viaje = buscarViaje(slug);
+  const viaje = await obtenerViaje(slug);
   return {
     title: viaje ? `Que me llamen · ${viaje.destino} · OTC Travel Club` : "OTC Travel Club",
     robots: { index: false },
@@ -29,7 +29,7 @@ export default async function QueMeLlamen({
   params,
 }: PageProps<"/viajes/[slug]/que-me-llamen">) {
   const { slug } = await params;
-  const viaje = buscarViaje(slug);
+  const viaje = await obtenerViaje(slug);
   if (!viaje) notFound();
 
   return (

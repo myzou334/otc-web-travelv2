@@ -42,9 +42,11 @@ export function FormQueMeLlamen({ slug, destino }: { slug: string; destino: stri
             cuando quieras.
           </p>
         )}
-        <p className="rounded-2xl border-2 border-dashed border-selva px-5 py-3 font-semibold">
-          [Aviso interno: el pedido y el mail todavía no se guardan · se conecta en la Etapa 6]
-        </p>
+        {!estado.guardado && (
+          <p className="rounded-2xl border-2 border-dashed border-selva px-5 py-3 font-semibold">
+            [Aviso interno: Supabase no está configurado · el pedido no se guardó]
+          </p>
+        )}
         <Link
           href="/"
           className="inline-flex min-h-11 items-center self-start font-semibold underline decoration-2 underline-offset-4"
@@ -136,6 +138,8 @@ export function FormQueMeLlamen({ slug, destino }: { slug: string; destino: stri
         </span>
         <span>Quiero recibir promociones de OTC Travel Club por mail</span>
       </label>
+
+      <Error id="error-general" texto={errores.general} />
 
       <Boton type="submit" anchoCompleto disabled={enviando}>
         {enviando ? "Enviando…" : "Que me llamen"}

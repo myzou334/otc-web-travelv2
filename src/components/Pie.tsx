@@ -82,6 +82,11 @@ export function Pie() {
                 </Link>
               </li>
               <li>
+                <Link href="/baja" className={claseLink}>
+                  Darme de baja de las promociones
+                </Link>
+              </li>
+              <li>
                 <a
                   href={URL_DEFENSA_CONSUMIDOR}
                   target="_blank"

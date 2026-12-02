@@ -9,8 +9,12 @@ export type Linea =
 export type Moneda = "ARS" | "USD";
 
 export type Viaje = {
+  /** Id en Supabase (no existe en los viajes de ejemplo). */
+  id?: string;
   /** Para la URL: /viajes/[slug] (Etapa 3). */
   slug: string;
+  /** Solo lo usa el panel /admin (en la web pública todos están publicados). */
+  publicado?: boolean;
   linea: Linea;
   destino: string;
   /** 0 = viaje de un día (experiencias, días de campo). */

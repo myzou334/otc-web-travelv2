@@ -41,3 +41,9 @@ Una entrada por etapa terminada (5 líneas máximo).
 - Páginas `/condiciones`, `/reclamos` y `/arrepentimiento` (Res. 424/2020): solo hechos del brief; texto legal como placeholder para el asesor del cliente.
 - Reclamos → página oficial vigente de Defensa del Consumidor (la Res. 274/2021 fue derogada por la Disp. 890/2025).
 - "Sumate al club" valida y confirma; todavía no guarda (Etapa 6). Validación de mail compartida en `src/lib/validar.ts`.
+
+## Etapa 6 — Supabase y panel (EN CURSO: falta probar con un proyecto real)
+
+- Base: `supabase/migrations/0001_inicial.sql` (viajes, pedidos, suscriptores, admins, fotos) con reglas RLS. Guía paso a paso: `docs/SUPABASE.md`.
+- Web lee viajes de Supabase con caché (se actualiza al guardar en el panel); sin claves usa los de ejemplo. Pedidos, mails y bajas (`/baja`) se guardan.
+- Panel `/admin` (mail + contraseña): cargar/editar/despublicar viajes con foto, pedidos de llamado ("Ya lo llamé"), mails para promociones + descarga para Excel.

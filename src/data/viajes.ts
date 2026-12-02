@@ -1,70 +1,91 @@
-import type { Viaje } from "@/types/viaje";
+import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
+import { clientePublico } from "@/lib/supabase/publico";
+import { supabaseConfigurado } from "@/lib/supabase/config";
+import type { Linea, Moneda, Viaje } from "@/types/viaje";
+import { viajesEjemplo } from "./viajes-ejemplo";
 
-/*
- * ⚠️ VIAJES DE EJEMPLO — NO SON REALES.
- * Sirven para armar el diseño (Etapa 2). Los reales los pasa el cliente
- * y en la Etapa 6 se cargan desde Supabase.
- * Los precios quedan en null a propósito: se muestran como "[Precio pendiente]".
+/** Etiqueta de caché: el panel /admin la invalida al guardar (updateTag). */
+export const TAG_VIAJES = "viajes";
+
+/** Fila de la tabla `viajes` en Supabase. */
+export type FilaViaje = {
+  id: string;
+  slug: string;
+  linea: Linea;
+  destino: string;
+  noches: number;
+  salida: string;
+  regreso: string | null;
+  lugares: number;
+  precio_monto: number | string | null;
+  precio_moneda: Moneda;
+  salida_desde: string | null;
+  incluye: string[];
+  no_incluye: string[];
+  itinerario: { dia: string; texto: string }[];
+  foto_url: string | null;
+  foto_alt: string | null;
+  publicado: boolean;
+};
+
+export function filaAViaje(f: FilaViaje): Viaje {
+  return {
+    id: f.id,
+    slug: f.slug,
+    linea: f.linea,
+    destino: f.destino,
+    noches: f.noches,
+    salida: f.salida,
+    regreso: f.regreso ?? undefined,
+    lugares: f.lugares,
+    precio: {
+      monto: f.precio_monto === null ? null : Number(f.precio_monto),
+      moneda: f.precio_moneda,
+    },
+    salidaDesde: f.salida_desde ?? undefined,
+    incluye: f.incluye,
+    noIncluye: f.no_incluye,
+    itinerario: f.itinerario,
+    foto: f.foto_url ? { src: f.foto_url, alt: f.foto_alt || f.destino } : undefined,
+    publicado: f.publicado,
+  };
+}
+
+/**
+ * Próximas salidas publicadas, ordenadas por fecha.
+ * Sin Supabase configurado: los viajes de ejemplo (sonEjemplo = true).
  */
-export const VIAJES_SON_EJEMPLO = true;
+export async function obtenerViajes(): Promise<{ viajes: Viaje[]; sonEjemplo: boolean }> {
+  "use cache";
+  cacheTag(TAG_VIAJES);
+  cacheLife("hours"); // además, se invalida al instante cuando se guarda en /admin
 
-export function buscarViaje(slug: string): Viaje | undefined {
+  if (!supabaseConfigurado) return { viajes: viajesEjemplo, sonEjemplo: true };
+
+  const hoy = new Date().toISOString().slice(0, 10);
+  const { data, error } = await clientePublico()
+    .from("viajes")
+    .select("*")
+    .eq("publicado", true)
+    .gte("salida", hoy)
+    .order("salida");
+
+  if (error) throw new Error(`No se pudieron leer los viajes: ${error.message}`);
+  return { viajes: (data as FilaViaje[]).map(filaAViaje), sonEjemplo: false };
+}
+
+/** Un viaje publicado por su slug (o undefined). */
+export async function obtenerViaje(slug: string): Promise<Viaje | undefined> {
+  const { viajes } = await obtenerViajes();
   return viajes.find((v) => v.slug === slug);
 }
 
-export const viajes: Viaje[] = [
-  {
-    slug: "bariloche",
-    linea: "Viajes nacionales",
-    destino: "Bariloche",
-    noches: 7,
-    salida: "2027-03-14",
-    lugares: 20,
-    precio: { monto: null, moneda: "ARS" },
-  },
-  {
-    slug: "cataratas-del-iguazu",
-    linea: "Viajes nacionales",
-    destino: "Cataratas del Iguazú",
-    noches: 4,
-    salida: "2027-04-08",
-    lugares: 4,
-    precio: { monto: null, moneda: "ARS" },
-  },
-  {
-    slug: "dia-de-campo-en-estancia",
-    linea: "Días de campo y escapadas",
-    destino: "Día de campo en estancia",
-    noches: 0,
-    salida: "2027-02-20",
-    lugares: 30,
-    precio: { monto: null, moneda: "ARS" },
-  },
-  {
-    slug: "noche-de-tango",
-    linea: "Experiencias en CABA",
-    destino: "Noche de tango",
-    noches: 0,
-    salida: "2027-02-12",
-    lugares: 12,
-    precio: { monto: null, moneda: "ARS" },
-  },
-  {
-    slug: "mendoza",
-    linea: "Viajes nacionales",
-    destino: "Mendoza",
-    noches: 5,
-    salida: "2027-03-25",
-    lugares: 16,
-    precio: { monto: null, moneda: "ARS" },
-  },
-  {
-    slug: "rio-de-janeiro",
-    linea: "Viajes internacionales",
-    destino: "Río de Janeiro",
-    noches: 7,
-    salida: "2027-05-02",
-    lugares: 18,
-    precio: { monto: null, moneda: "USD" },
-  },
-];
+/**
+ * Para generateStaticParams. Con Cache Components tiene que devolver al menos uno:
+ * si todavía no hay viajes, se usa un slug que da "No encontramos esta página".
+ */
+export async function slugsDeViajes(): Promise<{ slug: string }[]> {
+  const { viajes } = await obtenerViajes();
+  return viajes.length ? viajes.map((v) => ({ slug: v.slug })) : [{ slug: "sin-viajes" }];
+}

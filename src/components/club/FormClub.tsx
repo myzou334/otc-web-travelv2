@@ -18,9 +18,11 @@ export function FormClub() {
           Las promociones te llegan a <strong className="font-semibold">{estado.email}</strong>.
           Te podés dar de baja cuando quieras.
         </p>
-        <p className="rounded-2xl border-2 border-dashed border-crema px-5 py-3 font-semibold">
-          [Aviso interno: el mail todavía no se guarda · se conecta en la Etapa 6]
-        </p>
+        {!estado.guardado && (
+          <p className="rounded-2xl border-2 border-dashed border-crema px-5 py-3 font-semibold">
+            [Aviso interno: Supabase no está configurado · el mail no se guardó]
+          </p>
+        )}
       </div>
     );
   }
