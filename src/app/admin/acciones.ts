@@ -191,6 +191,40 @@ export async function guardarViaje(_a: EstadoViaje, datos: FormData): Promise<Es
   redirect(`/admin?guardado=${encodeURIComponent(v.destino)}`);
 }
 
+/**
+ * Borra un viaje para siempre (y su foto). Para solo sacarlo de la web,
+ * alcanza con destildar "Publicado".
+ */
+export async function borrarViaje(datos: FormData) {
+  const id = String(datos.get("id") ?? "");
+  if (!id || !(await adminActual())) redirect("/admin");
+
+  const supabase = await clienteConSesion();
+  const { data: fila } = await supabase
+    .from("viajes")
+    .select("destino, foto_url")
+    .eq("id", id)
+    .maybeSingle();
+  if (!fila) redirect("/admin");
+
+  const { error } = await supabase.from("viajes").delete().eq("id", id);
+  if (error) {
+    console.error("No se pudo borrar el viaje:", error.message);
+    redirect(`/admin/viajes/${id}?error=borrar`);
+  }
+
+  // La foto vive en el almacenamiento "fotos": se borra también para no dejar basura.
+  const marca = "/storage/v1/object/public/fotos/";
+  if (fila.foto_url?.includes(marca)) {
+    const ruta = decodeURIComponent(fila.foto_url.split(marca)[1]);
+    const { error: errorFoto } = await supabase.storage.from("fotos").remove([ruta]);
+    if (errorFoto) console.error("No se pudo borrar la foto:", errorFoto.message);
+  }
+
+  updateTag(TAG_VIAJES); // desaparece de la web al instante
+  redirect(`/admin?borrado=${encodeURIComponent(fila.destino)}`);
+}
+
 /* ======================= Pedidos ======================= */
 
 export async function marcarAtendido(datos: FormData) {

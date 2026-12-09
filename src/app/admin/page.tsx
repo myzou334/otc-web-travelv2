@@ -50,7 +50,7 @@ async function Tablero({ searchParams }: { searchParams: PageProps<"/admin">["se
       .limit(100),
   ]);
 
-  const { guardado } = await searchParams;
+  const { guardado, borrado } = await searchParams;
   const listaViajes = (viajes.data ?? []) as FilaViaje[];
   const listaPedidos = (pedidos.data ?? []) as Pedido[];
   const listaSuscriptores = (suscriptores.data ?? []) as Suscriptor[];
@@ -63,6 +63,11 @@ async function Tablero({ searchParams }: { searchParams: PageProps<"/admin">["se
       {typeof guardado === "string" && (
         <p role="status" className="mb-8 rounded-2xl border-2 border-selva bg-sol px-5 py-3 text-lg font-semibold">
           Listo, se guardó {guardado}.
+        </p>
+      )}
+      {typeof borrado === "string" && (
+        <p role="status" className="mb-8 rounded-2xl border-2 border-selva px-5 py-3 text-lg font-semibold">
+          Se borró {borrado}.
         </p>
       )}
 

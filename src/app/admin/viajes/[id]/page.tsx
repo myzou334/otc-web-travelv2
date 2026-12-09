@@ -6,6 +6,7 @@ import { itinerarioATexto } from "@/lib/admin";
 import { adminActual, clienteConSesion } from "@/lib/supabase/servidor";
 import type { CamposViaje } from "../../acciones";
 import { Barra, Cargando, SinAcceso } from "../../Barra";
+import { BorrarViaje } from "../BorrarViaje";
 import { FormViaje } from "../FormViaje";
 
 function aCampos(f: FilaViaje): CamposViaje {
@@ -30,15 +31,21 @@ function aCampos(f: FilaViaje): CamposViaje {
   };
 }
 
-export default function EditarViaje({ params }: PageProps<"/admin/viajes/[id]">) {
+export default function EditarViaje({ params, searchParams }: PageProps<"/admin/viajes/[id]">) {
   return (
     <Suspense fallback={<Cargando />}>
-      <Contenido params={params} />
+      <Contenido params={params} searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function Contenido({ params }: { params: PageProps<"/admin/viajes/[id]">["params"] }) {
+async function Contenido({
+  params,
+  searchParams,
+}: {
+  params: PageProps<"/admin/viajes/[id]">["params"];
+  searchParams: PageProps<"/admin/viajes/[id]">["searchParams"];
+}) {
   const admin = await adminActual();
   if (!admin) return <SinAcceso />;
 
@@ -56,7 +63,13 @@ async function Contenido({ params }: { params: PageProps<"/admin/viajes/[id]">["
       <Titulo nivel={1} className="mb-8">
         Editar: {fila.destino}
       </Titulo>
+      {(await searchParams).error === "borrar" && (
+        <p role="alert" className="mb-8 rounded-2xl border-2 border-dashed border-selva px-5 py-3 font-semibold">
+          No se pudo borrar el viaje. Probá de nuevo.
+        </p>
+      )}
       <FormViaje inicial={aCampos(fila)} />
+      <BorrarViaje id={fila.id} destino={fila.destino} />
     </>
   );
 }

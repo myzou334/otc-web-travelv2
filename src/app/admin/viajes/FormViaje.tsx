@@ -14,7 +14,7 @@ const LINEAS = [
 ];
 
 const clase =
-  "w-full rounded-2xl border-2 border-selva bg-crema px-4 py-3 text-lg " +
+  "min-h-boton w-full rounded-2xl border-2 border-selva bg-crema px-4 py-3 text-lg " +
   "aria-invalid:border-dashed aria-invalid:border-[3px]";
 
 function Campo({
@@ -22,25 +22,33 @@ function Campo({
   etiqueta,
   ayuda,
   error,
+  enGrilla = false,
   children,
 }: {
   id: string;
   etiqueta: string;
   ayuda?: string;
   error?: string;
+  /**
+   * Dentro de la grilla de 2 columnas: 3 filas (etiqueta · campo · error) en subgrid,
+   * así los campos de una misma fila quedan alineados aunque uno tenga ayuda y el otro no.
+   */
+  enGrilla?: boolean;
   children: ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-2">
+    <div className={enGrilla ? "row-span-3 grid grid-rows-subgrid gap-2" : "flex flex-col gap-2"}>
       <label htmlFor={id} className="flex flex-col">
         <span className="font-semibold">{etiqueta}</span>
         {ayuda && <span id={`${id}-ayuda`}>{ayuda}</span>}
       </label>
       {children}
-      {error && (
+      {error ? (
         <p id={`${id}-error`} role="alert" className="font-semibold">
           {error}
         </p>
+      ) : (
+        enGrilla && <span aria-hidden />
       )}
     </div>
   );
@@ -92,22 +100,22 @@ export function FormViaje({ inicial }: { inicial: CamposViaje }) {
         </Campo>
 
         <div className="grid gap-6 sm:grid-cols-2">
-          <Campo id="salida" etiqueta="Fecha de salida" error={e.salida}>
+          <Campo enGrilla id="salida" etiqueta="Fecha de salida" error={e.salida}>
             <input {...a11y("salida", e.salida)} type="date" defaultValue={v.salida} className={clase} />
           </Campo>
-          <Campo id="regreso" etiqueta="Fecha de regreso" ayuda="Vacío si vuelve el mismo día" error={e.regreso}>
+          <Campo enGrilla id="regreso" etiqueta="Fecha de regreso" ayuda="Vacío si vuelve el mismo día" error={e.regreso}>
             <input {...a11y("regreso", e.regreso, true)} type="date" defaultValue={v.regreso} className={clase} />
           </Campo>
-          <Campo id="noches" etiqueta="Noches" ayuda="0 si es de un día" error={e.noches}>
+          <Campo enGrilla id="noches" etiqueta="Noches" ayuda="0 si es de un día" error={e.noches}>
             <input {...a11y("noches", e.noches, true)} type="number" min={0} inputMode="numeric" defaultValue={v.noches} className={clase} />
           </Campo>
-          <Campo id="lugares" etiqueta="Lugares disponibles" ayuda="0 si está completo" error={e.lugares}>
+          <Campo enGrilla id="lugares" etiqueta="Lugares disponibles" ayuda="0 si está completo" error={e.lugares}>
             <input {...a11y("lugares", e.lugares, true)} type="number" min={0} inputMode="numeric" defaultValue={v.lugares} className={clase} />
           </Campo>
-          <Campo id="precioMonto" etiqueta="Precio por persona" ayuda="Solo números, sin puntos. Vacío si todavía no está" error={e.precioMonto}>
+          <Campo enGrilla id="precioMonto" etiqueta="Precio por persona" ayuda="Solo números, sin puntos. Vacío si todavía no está" error={e.precioMonto}>
             <input {...a11y("precioMonto", e.precioMonto, true)} type="text" inputMode="numeric" defaultValue={v.precioMonto} className={clase} />
           </Campo>
-          <Campo id="precioMoneda" etiqueta="Moneda" error={e.precioMoneda}>
+          <Campo enGrilla id="precioMoneda" etiqueta="Moneda" error={e.precioMoneda}>
             <select {...a11y("precioMoneda", e.precioMoneda)} defaultValue={v.precioMoneda} className={clase}>
               <option value="ARS">Pesos ($)</option>
               <option value="USD">Dólares (US$)</option>
@@ -116,8 +124,8 @@ export function FormViaje({ inicial }: { inicial: CamposViaje }) {
         </div>
       </fieldset>
 
-      <fieldset className="flex flex-col gap-6 border-t-2 border-selva pt-8">
-        <legend className="mb-4 pt-8 text-2xl font-extrabold">Foto</legend>
+      <fieldset className="flex flex-col gap-6">
+        <legend className="mb-4 w-full border-t-2 border-selva pt-8 text-2xl font-extrabold">Foto</legend>
         {v.fotoActual && (
           /* eslint-disable-next-line @next/next/no-img-element -- vista previa simple en el panel */
           <img src={v.fotoActual} alt="Foto actual del viaje" className="max-h-64 w-fit rounded-2xl border-2 border-selva" />
@@ -135,8 +143,8 @@ export function FormViaje({ inicial }: { inicial: CamposViaje }) {
         </Campo>
       </fieldset>
 
-      <fieldset className="flex flex-col gap-6 border-t-2 border-selva pt-8">
-        <legend className="mb-4 pt-8 text-2xl font-extrabold">Detalle</legend>
+      <fieldset className="flex flex-col gap-6">
+        <legend className="mb-4 w-full border-t-2 border-selva pt-8 text-2xl font-extrabold">Detalle</legend>
         <Campo id="salidaDesde" etiqueta="Sale desde" ayuda="Ej.: Terminal de Retiro, CABA" error={e.salidaDesde}>
           <input {...a11y("salidaDesde", e.salidaDesde, true)} type="text" defaultValue={v.salidaDesde} className={clase} />
         </Campo>
@@ -154,8 +162,8 @@ export function FormViaje({ inicial }: { inicial: CamposViaje }) {
         </Campo>
       </fieldset>
 
-      <fieldset className="flex flex-col gap-4 border-t-2 border-selva pt-8">
-        <legend className="mb-4 pt-8 text-2xl font-extrabold">Publicación</legend>
+      <fieldset className="flex flex-col gap-4">
+        <legend className="mb-4 w-full border-t-2 border-selva pt-8 text-2xl font-extrabold">Publicación</legend>
         <label className="flex min-h-boton cursor-pointer items-center gap-4">
           <input type="checkbox" name="publicado" value="si" defaultChecked={v.publicado} className="peer sr-only" />
           <span
