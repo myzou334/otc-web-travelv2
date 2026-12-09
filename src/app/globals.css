@@ -14,6 +14,17 @@
   --color-selva: #0c2b21; /* logo y texto */
   --color-sol: #f2a93b; /* ruta del logo y botones */
 
+  /*
+   * Tonos de APOYO (no son colores de marca): vienen del PDF de identidad del diseñador.
+   * Solo para superficies de tarjetas y líneas finas. Nunca para texto.
+   */
+  --color-superficie: #fff8f3; /* tarjetas sobre el fondo Crema */
+  --color-linea: #e6d8cf; /* líneas finas y bordes suaves */
+
+  /* Sombras suaves en Selva (profundidad tipo tienda online). */
+  --shadow-tarjeta: 0 1px 2px rgb(12 43 33 / 0.06), 0 6px 20px rgb(12 43 33 / 0.07);
+  --shadow-tarjeta-alta: 0 2px 4px rgb(12 43 33 / 0.08), 0 14px 32px rgb(12 43 33 / 0.12);
+
   /* Tipografía */
   --font-*: initial;
   --font-sans: var(--font-jakarta), system-ui, sans-serif;
@@ -54,6 +65,28 @@ body {
   font-size: var(--text-base);
   line-height: var(--text-base--line-height);
   font-weight: var(--font-weight-normal);
+}
+
+/* Transición de la foto de la tarjeta al detalle (<ViewTransition share="morph">) */
+::view-transition-group(.morph) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* "Reducir movimiento" activado: nada se mueve ni se transforma. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Foco visible y grueso para quien navega con teclado */

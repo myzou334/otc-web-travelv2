@@ -49,7 +49,7 @@ function Pendiente({ children }: { children: ReactNode }) {
 
 function Bloque({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-4 border-t-2 border-selva pt-8">
+    <section className="flex flex-col gap-4 border-t border-linea pt-8">
       <Titulo nivel={2} tamaño={3}>
         {titulo}
       </Titulo>
@@ -146,7 +146,7 @@ export default async function DetalleViaje({ params }: PageProps<"/viajes/[slug]
               viaje={viaje}
               preload
               sizes="(min-width: 1024px) 700px, 100vw"
-              className="overflow-hidden rounded-3xl border-2 border-selva"
+              className="rounded-2xl shadow-tarjeta"
             />
 
             <header className="flex flex-col gap-5">
@@ -223,7 +223,7 @@ export default async function DetalleViaje({ params }: PageProps<"/viajes/[slug]
           </article>
 
           {/* Compu: precio y botón a la vista mientras se lee */}
-          <aside className="hidden lg:sticky lg:top-6 lg:flex lg:flex-col lg:gap-5 lg:rounded-3xl lg:border-2 lg:border-selva lg:p-6">
+          <aside className="hidden lg:sticky lg:top-28 lg:flex lg:flex-col lg:gap-5 lg:rounded-2xl lg:border lg:border-linea lg:bg-superficie lg:p-6 lg:shadow-tarjeta">
             <Precio viaje={viaje} grande />
             <BotonQuiero viaje={viaje} />
             <AvisoWhatsAppPendiente />
@@ -233,7 +233,7 @@ export default async function DetalleViaje({ params }: PageProps<"/viajes/[slug]
       </main>
 
       {/* Celular y tablet: barra fija abajo con el precio y el botón */}
-      <div className="barra-fija fixed inset-x-0 bottom-0 z-10 border-t-2 border-selva bg-crema px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
+      <div className="barra-fija fixed inset-x-0 bottom-0 z-10 border-t border-linea bg-superficie shadow-[0_-6px_20px_rgb(12_43_33/0.08)] px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
         <div className="mx-auto flex max-w-xl flex-col gap-2">
           <p className="flex flex-wrap items-baseline justify-between gap-x-3">
             <span>Precio por persona</span>

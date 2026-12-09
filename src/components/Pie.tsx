@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { FormClub } from "@/components/club/FormClub";
@@ -37,7 +38,16 @@ export function Pie() {
         </section>
 
         <div className="grid gap-10 border-t-2 border-crema pt-10 md:grid-cols-3">
-          <Columna titulo={EMPRESA.nombre}>
+          <div className="flex flex-col gap-4">
+            <h2>
+              <Image
+                src="/marca/otc-logo-negativo.svg"
+                alt={EMPRESA.nombre}
+                width={242}
+                height={84}
+                className="h-14 w-auto"
+              />
+            </h2>
             <dl className="flex flex-col gap-1">
               <div>
                 <dt className="inline">Razón social: </dt>
@@ -56,7 +66,7 @@ export function Pie() {
                 <dd className="inline">{datoOPendiente(EMPRESA.domicilio, "Domicilio")}</dd>
               </div>
             </dl>
-          </Columna>
+          </div>
 
           <Columna titulo="Contacto">
             <p>WhatsApp: {WHATSAPP_NUMERO ? `+${WHATSAPP_NUMERO}` : "[WhatsApp pendiente]"}</p>

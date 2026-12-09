@@ -46,7 +46,9 @@ export function DatosViaje({
       {datos.map((d) => (
         <div
           key={d.etiqueta}
-          className={`flex flex-col-reverse items-center rounded-2xl border-2 border-selva px-1 text-center ${grande ? "py-4" : "py-3"} ${d.resaltar ? "bg-sol" : ""}`}
+          className={`flex flex-col-reverse items-center rounded-xl px-1 text-center ${
+            grande ? "border border-linea py-4" : "py-3"
+          } ${d.resaltar ? "bg-sol" : grande ? "bg-superficie" : "bg-crema"}`}
         >
           <dt>{d.etiqueta}</dt>
           <dd className={`font-extrabold ${grande ? "text-2xl" : "text-xl"}`}>{d.valor}</dd>

@@ -13,7 +13,7 @@ export function Pendiente({ children }: { children: ReactNode }) {
 
 export function Seccion({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-3 border-t-2 border-selva pt-8">
+    <section className="flex flex-col gap-3 border-t border-linea pt-8">
       <Titulo nivel={2} tamaño={3}>
         {titulo}
       </Titulo>

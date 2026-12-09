@@ -67,6 +67,52 @@ export default async function Inicio() {
           ))}
         </ul>
       </section>
+
+      <ComoFunciona />
     </main>
+  );
+}
+
+/** Tres pasos, con datos y sin adjetivos. Sin botones: la acción de la pantalla son los viajes. */
+function ComoFunciona() {
+  const pasos = [
+    {
+      titulo: "Elegí tu viaje",
+      texto: "Cada salida dice noches, fecha, lugares y precio por persona.",
+    },
+    {
+      titulo: "Escribinos por WhatsApp",
+      texto: "Te atiende una persona del club y te ayuda con la reserva.",
+    },
+    {
+      titulo: "Viajá con el club",
+      texto: "Salís en grupo, con otros viajeros del club.",
+    },
+  ];
+  return (
+    <section aria-labelledby="titulo-como" className="flex flex-col gap-6">
+      <Titulo nivel={2} id="titulo-como">
+        Cómo funciona
+      </Titulo>
+      <ol className="grid gap-4 md:grid-cols-3 md:gap-6">
+        {pasos.map((p, i) => (
+          <li
+            key={p.titulo}
+            className="flex gap-4 rounded-2xl border border-linea bg-superficie p-5 shadow-tarjeta md:flex-col md:p-6"
+          >
+            <span
+              aria-hidden
+              className="flex size-12 shrink-0 items-center justify-center rounded-full bg-sol text-xl font-extrabold"
+            >
+              {i + 1}
+            </span>
+            <div className="flex flex-col gap-1">
+              <Titulo nivel={3}>{p.titulo}</Titulo>
+              <p>{p.texto}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }

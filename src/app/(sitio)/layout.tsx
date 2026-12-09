@@ -6,7 +6,8 @@ export default function LayoutSitio({ children }: LayoutProps<"/">) {
   return (
     <>
       <Encabezado />
-      {children}
+      {/* Aire entre el encabezado fijo y el contenido de cada página */}
+      <div className="flex flex-1 flex-col pt-6 md:pt-8">{children}</div>
       <Pie />
     </>
   );
