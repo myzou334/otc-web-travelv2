@@ -42,8 +42,9 @@ Una entrada por etapa terminada (5 líneas máximo).
 - Reclamos → página oficial vigente de Defensa del Consumidor (la Res. 274/2021 fue derogada por la Disp. 890/2025).
 - "Sumate al club" valida y confirma; todavía no guarda (Etapa 6). Validación de mail compartida en `src/lib/validar.ts`.
 
-## Etapa 6 — Supabase y panel (EN CURSO: falta probar con un proyecto real)
+## Etapa 6 — Supabase y panel
 
-- Base: `supabase/migrations/0001_inicial.sql` (viajes, pedidos, suscriptores, admins, fotos) con reglas RLS. Guía paso a paso: `docs/SUPABASE.md`.
+- Base: `supabase/migrations/0001_inicial.sql` (tablas, RLS, fotos) + `0002_permisos.sql` (permisos de tabla). Guía: `docs/SUPABASE.md`.
 - Web lee viajes de Supabase con caché (se actualiza al guardar en el panel); sin claves usa los de ejemplo. Pedidos, mails y bajas (`/baja`) se guardan.
-- Panel `/admin` (mail + contraseña): cargar/editar/despublicar viajes con foto, pedidos de llamado ("Ya lo llamé"), mails para promociones + descarga para Excel.
+- Panel `/admin`: cargar/editar/despublicar/borrar viajes con foto (hasta 5 MB), pedidos ("Ya lo llamé"), mails para promociones + descarga para Excel.
+- Probado con Supabase real: carga y borrado de viaje (cliente), suscripción y baja (servidor). Ojo: el plan gratis pausa el proyecto tras 7 días sin uso.
