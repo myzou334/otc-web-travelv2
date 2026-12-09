@@ -14,7 +14,7 @@ import type { Viaje } from "@/types/viaje";
 /*
  * La página entera depende del viaje: preferimos mostrarla completa de una vez
  * (sigue siendo HTML generado de antemano) antes que un esqueleto que después se llena.
- * Revisar en la Etapa 7 (velocidad).
+ * Revisar en la Etapa 8 (velocidad).
  */
 export const instant = false;
 

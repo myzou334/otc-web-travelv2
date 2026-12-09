@@ -6,7 +6,7 @@ import { obtenerViaje, slugsDeViajes } from "@/data/viajes";
 import { fechaLarga } from "@/lib/formato";
 import { FormQueMeLlamen } from "./FormQueMeLlamen";
 
-/* Igual que el detalle: se muestra completa de una vez. Revisar en la Etapa 7. */
+/* Igual que el detalle: se muestra completa de una vez. Revisar en la Etapa 8. */
 export const instant = false;
 
 export function generateStaticParams() {

@@ -38,14 +38,20 @@ Una etapa por vez. Al terminar cada una: mostrar el resultado, esperar el OK y a
 
 **Terminada cuando:** la web lee los viajes desde Supabase; se puede cargar, editar y despublicar un viaje sin tocar código; las claves están en variables de entorno y no en el repositorio.
 
-## Etapa 7 — Revisión: celular, accesibilidad y velocidad
+## Etapa 7 — Diseño visual y animaciones
 
-**Objetivo:** revisar todo en celular, corregir accesibilidad (contraste AA, tamaños, foco, textos alternativos) y optimizar velocidad. Sumar animaciones sutiles (respuesta al tocar la tarjeta, transición tarjeta → detalle) que se desactiven con "reducir movimiento". Nada de animaciones al hacer scroll ni fotos que se muevan solas.
+**Objetivo:** subir el nivel estético sin romper las reglas (3 colores, 18 px, una acción por pantalla, público jubilado). Fotos reales en viajes y header si el cliente las pasa; logo final si llega (la ruta curva en Sol como recurso gráfico, sin dibujar un logo nuevo); más ritmo en el inicio (ej. una sección corta "Cómo funciona" y otra del club, con datos y sin adjetivos); pulido de espacios y jerarquía. Microanimaciones con criterio: la tarjeta responde al tocarla, transición suave tarjeta → detalle, fotos con fundido al cargar. Todas se apagan con "reducir movimiento". Nada de animaciones al hacer scroll ni fotos que se muevan solas.
+
+**Terminada cuando:** el cliente aprueba el inicio, la tarjeta y el detalle en celular y compu; las animaciones se ven fluidas en un celular de gama media y se desactivan con "reducir movimiento"; no se agregó ningún color, tamaño menor a 18 px ni segunda acción por pantalla.
+
+## Etapa 8 — Revisión: celular, accesibilidad y velocidad
+
+**Objetivo:** revisar todo en celular, corregir accesibilidad (contraste AA, tamaños, foco, textos alternativos) y optimizar velocidad. Página amable si Supabase no responde ("Estamos con un problema, escribinos por WhatsApp"). Revisar `instant = false` en las páginas de viaje.
 
 **Terminada cuando:** Lighthouse en celular da 90 o más en Accesibilidad y Rendimiento; se recorrió el flujo completo (inicio → detalle → WhatsApp / "Que me llamen") en un celular real; no queda texto de menos de 18 px.
 
-## Etapa 8 — Publicación
+## Etapa 9 — Publicación
 
-**Objetivo:** publicar la web en el dominio .com.ar.
+**Objetivo:** publicar la web en el dominio .com.ar. Pasar Supabase a un plan que no se pause.
 
 **Terminada cuando:** la web abre en el dominio con HTTPS; el flujo hasta WhatsApp funciona en producción; los placeholders pendientes del cliente están listados y comunicados.
